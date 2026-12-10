@@ -30,19 +30,25 @@ pnpm start
 
 Forms validate locally and display a clearly labelled preview. They do not call an API, send email, save enquiry data or process payments. Before JavaScript starts, the form fieldset is disabled. Entered values are transient React/DOM state only. The intro stores one non-personal session flag (`prime-axis:intro-seen`) to remember dismissal. The supplied email links open the visitor's mail application deliberately.
 
-All routes are marked **noindex, nofollow** for client review. Public deployment is not part of this delivery.
+All routes are marked **noindex, nofollow** for client review. The review build is hosted on Vercel through the connected GitHub repository.
 
 ## Content and design
 
-`src/lib/content.ts` holds company information, services, curriculum, FAQ answers and prices. Route files contain the page-level editorial copy. `src/app/globals.css` defines the responsive navy, cool-white and gold design system. Manrope is self-hosted through the installed Fontsource package; icons are Phosphor.
+The site now follows the actual Prime Axis compass identity: deep teal (`#145461`), blue-green (`#327b86`), silver (`#acbac2`) and cool white (`#f3f8f9`). The supplied artwork is preserved in `public/brand/prime-axis-logo.png`; CSS frames the original compass mark for horizontal header/footer lockups. The favicon is a resized compass crop. `src/components/brand-logo.tsx` centralises logo use.
 
-The supplied PDF is the content source. The user's later decisions take precedence: the introductory webinar is ₹99, submissions are demo-only, and food-processing/manufacturing visuals are excluded. Food/agro references remain only as factual service/sector and founder-background copy from the brief.
+The logo-led redesign covers every page: a new home services overview, consultancy orientation diagram, Academy hero/curriculum, About brand story, Contact layout and mobile forms. `src/app/globals.css` supplies the shared system; `src/app/interior.css` contains inner-page layouts. The repeated stock planning image has been removed from page layouts.
 
-The Three.js sculpture is abstract business planning: layered documents, ascending columns and an axis ring. There are no factories or production lines. The planning photograph is AI-generated illustrative imagery, not the firm's office or a client facility. The monogram is a proposed identity; the founder portrait remains explicitly pending.
+`src/lib/content.ts` holds company information, services, curriculum, FAQ answers and prices. The supplied PDF remains the factual content source; user decisions take precedence for ₹99 webinar pricing and demo-only submissions.
+
+### Client showcase
+
+The eight client logos supplied by the user appear in an interactive client wall on Home. Each opens a larger accessible dialog. `src/lib/clients.ts` defines the artwork and visible brand names. Full artwork and its own colours/backgrounds are preserved in optimised WebP copies under `public/clients/`. No quotations, ratings, people or results were invented. One emblem contains no readable business name, so it is identified generically.
+
+Original uploads and local review screenshots stay excluded from Git; only reviewed public logo copies are published.
 
 ### Scroll-controlled cinematic and mobile layout
 
-- First home-page visit opens a usable consultancy landing screen with visible service information, direct Explore Services / Book a Consultation links, and an optional scroll-controlled Three.js introduction: a close camera pass, orbiting strategy documents, metallic rings and an assembled Prime Axis mark. Native scrolling drives it forward or backward; it does not autoplay.
+- First home-page visit opens a usable consultancy landing screen with visible service information, direct Explore Services / Book a Consultation links, and an optional scroll-controlled Three.js introduction: a camera journey around a faceted teal-and-silver compass, northeast arrow and assembling compass ring. Native scrolling drives it forward or backward; it does not autoplay.
 - Mouse wheel, trackpad, keyboard Page Down and touch swipes control a real scroll container. A sticky stage renders the perspective-camera sequence. The ending offers “Enter the website”; “Skip intro” and Escape work throughout.
 - Dismissal is remembered for the browser tab. “Explore the 3D intro” reopens it. Storage failures do not prevent entry.
 - Desktop home content retains its scroll-linked sculpture with camera movement and explicit rotate controls.
@@ -70,7 +76,7 @@ The Playwright suite runs against a production server, starting it when no serve
 
 The following remain intentionally unconfigured because they were absent from the brief or excluded from the approved demo:
 
-1. Official logo, founder portrait and any approved company photography.
+1. Founder portrait and any approved company photography (the official logo is now installed).
 2. Telephone/WhatsApp number, complete postal address and exact office map pin.
 3. Confirmed webinar/batch dates and approved enrolment/EMI/referral details.
 4. Live Google Forms or a chosen enquiry backend, registration and payment links.

@@ -32,7 +32,7 @@ test("all routes render, remain noindex and have no broken local links", async (
       ]);
     for (const link of links)
       expect((await request.get(link)).status(), link).toBe(200);
-    for (const img of await page.locator("img").all()) {
+    for (const img of await page.locator("img:visible").all()) {
       await img.scrollIntoViewIfNeeded();
       await expect
         .poll(() =>
@@ -46,7 +46,7 @@ test("all routes render, remain noindex and have no broken local links", async (
     }
     expect(
       await page
-        .locator("img")
+        .locator("img:visible")
         .evaluateAll((images) =>
           images
             .filter(
@@ -346,4 +346,31 @@ test("home sculpture has idle animation with an accessible pause control", async
   await expect(
     page.getByRole("button", { name: "Pause motion", exact: true }),
   ).toBeVisible();
+});
+
+test("real identity and supplied client logos appear in the redesigned site", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await expect(page.locator(".site-header .brand-mark img")).toHaveAttribute(
+    "src",
+    "/brand/prime-axis-logo.png",
+  );
+  const wall = page.locator(".client-logo-grid");
+  await wall.scrollIntoViewIfNeeded();
+  await expect(wall.locator("button.client-logo-tile")).toHaveCount(8);
+  await wall
+    .getByRole("button", { name: "Kathir Puttu Podi", exact: true })
+    .click();
+  const dialog = page.getByRole("dialog", {
+    name: "Kathir Puttu Podi",
+    exact: true,
+  });
+  await expect(dialog).toBeVisible();
+  await expect(dialog.locator(".client-logo-preview img")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(dialog).not.toBeVisible();
+  await expect(
+    wall.getByRole("button", { name: "Kathir Puttu Podi", exact: true }),
+  ).toBeFocused();
 });

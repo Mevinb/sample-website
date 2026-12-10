@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { PageIntro, ClosingCTA } from "@/components/ui";
+import { BrandMark } from "@/components/brand-logo";
 import {
-  CompassToolIcon,
+  CompassIcon,
   ChartLineUpIcon,
   HandshakeIcon,
 } from "@phosphor-icons/react/dist/ssr";
@@ -15,38 +15,37 @@ export const metadata: Metadata = {
 
 export default function About() {
   return (
-    <>
+    <div className="interior-page about-page">
       <PageIntro
         eyebrow="ABOUT PRIME AXIS"
         title={
           <>
             Practical insight.
             <br />
-            <span className="gold-text">A broader perspective.</span>
+            <span className="accent-text">A broader perspective.</span>
           </>
         }
       >
-        We bring structure to ambition, helping business owners connect the
-        decisions of today with the enterprise they want to build.
+        A business consultancy and entrepreneurship academy in Kochi, built
+        around one purpose: bringing clarity and direction to your next move.
       </PageIntro>
       <section className="container about-story">
-        <div className="about-image">
-          <Image
-            src="/images/consulting.webp"
-            alt="Illustrative business planning portfolio and strategy documents"
-            fill
-            sizes="(max-width: 767px) 100vw, 50vw"
-            priority
-          />
-          <span className="image-caption">
-            Empowering Efficiency, Driving Innovation.
-          </span>
+        <div className="about-brand-panel">
+          <div className="about-brand-ring" aria-hidden="true" />
+          <BrandMark className="about-compass" />
+          <p>
+            A sense of direction.
+            <br />
+            <strong>A commitment to progress.</strong>
+          </p>
+          <span>EDAPPALLY · KOCHI · KERALA</span>
         </div>
         <div>
+          <p className="small-label">THE THINKING BEHIND PRIME AXIS</p>
           <h2>
-            Closing the gap
+            From an ambitious idea
             <br />
-            between vision and execution.
+            to an organised enterprise.
           </h2>
           <p>
             Promising businesses need more than a good idea. They need
@@ -94,14 +93,15 @@ export default function About() {
       <section className="founder-section">
         <div className="container founder-grid">
           <div className="founder-identity">
-            <div
-              className="founder-monogram"
-              aria-label="Founder portrait pending"
-            >
-              EG<span>PORTRAIT PENDING</span>
+            <p className="small-label">FOUNDER & PRINCIPAL CONSULTANT</p>
+            <div className="founder-monogram" aria-hidden="true">
+              EG<span>PRIME AXIS SOLUTIONS</span>
             </div>
             <h2>Eldhose George</h2>
-            <p>Founder & Principal Consultant</p>
+            <p>Entrepreneur. Strategist. Advisor.</p>
+            <div className="founder-profile-note">
+              A perspective shaped by hands-on business ownership.
+            </div>
           </div>
           <div>
             <p className="eyebrow">LEADERSHIP WITH OPERATING EXPERIENCE</p>
@@ -134,7 +134,14 @@ export default function About() {
         </div>
       </section>
       <section className="section container values-section">
-        <h2>Our principles, in practice.</h2>
+        <div className="values-intro">
+          <p className="small-label">WHAT GUIDES US</p>
+          <h2>
+            Our principles,
+            <br />
+            in practice.
+          </h2>
+        </div>
         <div className="values-grid">
           {[
             [
@@ -143,7 +150,7 @@ export default function About() {
               "Realistic projections. Transparent advice. A clear understanding of the decisions ahead.",
             ],
             [
-              CompassToolIcon,
+              CompassIcon,
               "Execution over theory",
               "Practical roadmaps shaped by real market conditions and operating experience.",
             ],
@@ -156,15 +163,17 @@ export default function About() {
             const ValueIcon = Icon as typeof HandshakeIcon;
             return (
               <article key={title as string}>
-                <ValueIcon size={32} weight="light" />
-                <h3>{title as string}</h3>
-                <p>{text as string}</p>
+                <ValueIcon size={28} weight="light" />
+                <div>
+                  <h3>{title as string}</h3>
+                  <p>{text as string}</p>
+                </div>
               </article>
             );
           })}
         </div>
       </section>
       <ClosingCTA />
-    </>
+    </div>
   );
 }

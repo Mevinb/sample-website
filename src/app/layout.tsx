@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import "@fontsource-variable/manrope";
 import "./globals.css";
+import "./interior.css";
 import { Header, Footer } from "@/components/site-shell";
 
 export const metadata: Metadata = {
@@ -12,13 +13,16 @@ export const metadata: Metadata = {
   description:
     "Strategic MSME and agricultural project advisory, DPRs, business setup and practical entrepreneurship training in Edappally, Kochi.",
   robots: { index: false, follow: false },
+  icons: {
+    apple: "/icon.png",
+  },
   openGraph: {
     title: "Prime Axis Solutions",
     description: "Turning ambition into bankable, scalable enterprises.",
-    images: [{ url: "/images/consulting.webp", width: 1440, height: 960 }],
+    images: [{ url: "/brand/prime-axis-logo.png", width: 1600, height: 1600 }],
   },
 };
-export const viewport: Viewport = { themeColor: "#f7f8fa" };
+export const viewport: Viewport = { themeColor: "#f3f8f9" };
 
 export default function RootLayout({
   children,

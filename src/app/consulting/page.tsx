@@ -1,8 +1,15 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import Link from "next/link";
 import { Accordion, ButtonLink, ClosingCTA, PageIntro } from "@/components/ui";
+import { BrandMark } from "@/components/brand-logo";
 import { services } from "@/lib/content";
-import { CheckIcon } from "@phosphor-icons/react/dist/ssr";
+import {
+  CheckIcon,
+  CompassIcon,
+  FileTextIcon,
+  ChartLineUpIcon,
+  BuildingsIcon,
+} from "@phosphor-icons/react/dist/ssr";
 
 export const metadata: Metadata = {
   title: "Business & MSME Consulting",
@@ -12,57 +19,92 @@ export const metadata: Metadata = {
 
 export default function Consulting() {
   return (
-    <>
+    <div className="interior-page consulting-page">
       <PageIntro
         eyebrow="CORPORATE & MSME ADVISORY"
         title={
           <>
             A clearer strategy.
             <br />
-            <span className="gold-text">A stronger business.</span>
+            <span className="accent-text">A stronger business.</span>
           </>
         }
       >
-        From your first project report to your next phase of growth, we connect
-        financial clarity with practical execution.
+        Make your next move with the right research, financial structure and
+        practical support. From the first project report to the next phase of
+        growth.
       </PageIntro>
-      <section className="container consulting-overview">
-        <div className="consulting-image">
-          <Image
-            src="/images/consulting.webp"
-            alt="Illustrative planning documents and a business portfolio"
-            fill
-            sizes="(max-width: 767px) 100vw, 60vw"
-            priority
-          />
-        </div>
-        <div className="consulting-note">
-          <span className="small-label">OUR APPROACH</span>
+      <section
+        className="container advisory-orientation"
+        aria-label="Our advisory approach"
+      >
+        <div className="orientation-copy">
+          <span className="small-label">A PARTNER THROUGH THE PROCESS</span>
           <h2>
-            One partner.
-            <br />A wider perspective.
+            Know where you stand.
+            <br />
+            See the way forward.
           </h2>
           <p>
-            Capital, markets, operations and compliance are connected. Your
-            advisory should be too.
+            Capital, markets, operations and compliance are connected. We help
+            you put the whole picture into perspective.
           </p>
           <ButtonLink href="/contact?type=consulting">
             Book a Consultation
           </ButtonLink>
         </div>
+        <div className="orientation-diagram" aria-hidden="true">
+          <div className="orientation-rings">
+            <BrandMark className="orientation-compass" />
+          </div>
+          <span className="orientation-point point-capital">Capital</span>
+          <span className="orientation-point point-strategy">Strategy</span>
+          <span className="orientation-point point-execution">Execution</span>
+          <span className="orientation-centre">A clear direction.</span>
+        </div>
       </section>
+      <div
+        className="container advisory-shortcuts"
+        aria-label="Popular advisory areas"
+      >
+        <Link href="#loans">
+          <ChartLineUpIcon size={24} weight="light" />
+          <span>
+            MSME & agri finance<strong>₹2 Crore+ project focus</strong>
+          </span>
+        </Link>
+        <Link href="#dpr">
+          <FileTextIcon size={24} weight="light" />
+          <span>
+            Research & planning<strong>Bank-ready project reports</strong>
+          </span>
+        </Link>
+        <Link href="#setup">
+          <BuildingsIcon size={24} weight="light" />
+          <span>
+            Setup & operations<strong>From plan to practice</strong>
+          </span>
+        </Link>
+      </div>
       <section className="section container services-layout">
         <aside>
-          <p className="eyebrow">HOW WE CAN HELP</p>
+          <p className="eyebrow">OUR ADVISORY SERVICES</p>
           <h2>
-            Expertise that meets
+            Support for the
             <br />
-            you where you are.
+            decisions ahead.
           </h2>
-          <p>Explore the support your next business decision needs.</p>
+          <p>
+            Select a service to explore how we can help your business move
+            forward.
+          </p>
           <div className="advisory-focus">
-            <strong>₹2 Crore+</strong>
-            <span>MSME & agricultural loan focus</span>
+            <CompassIcon size={25} weight="light" />
+            <span>
+              Research-led thinking.
+              <br />
+              Practical execution.
+            </span>
           </div>
         </aside>
         <div className="service-accordions">
@@ -97,11 +139,13 @@ export default function Consulting() {
       </section>
       <section className="process-section">
         <div className="container">
-          <h2>
-            From the first conversation
-            <br />
-            to a practical way forward.
-          </h2>
+          <div className="process-heading">
+            <p className="small-label">THE PRIME AXIS APPROACH</p>
+            <h2>
+              A considered process.
+              <br />A practical outcome.
+            </h2>
+          </div>
           <div className="process-grid">
             {[
               [
@@ -131,6 +175,6 @@ export default function Consulting() {
         </div>
       </section>
       <ClosingCTA />
-    </>
+    </div>
   );
 }

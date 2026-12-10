@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { ListIcon, XIcon, MapPinIcon, ClockIcon } from "@phosphor-icons/react";
+import { BrandLogo } from "./brand-logo";
 import { company } from "@/lib/content";
 
 const navigation = [
@@ -17,14 +18,7 @@ const navigation = [
 export function Wordmark() {
   return (
     <Link href="/" className="wordmark" aria-label="Prime Axis Solutions home">
-      <span className="brand-symbol" aria-hidden="true">
-        <i />
-        <i />
-        <i />
-      </span>
-      <span>
-        PRIME AXIS<small>S O L U T I O N S</small>
-      </span>
+      <BrandLogo />
     </Link>
   );
 }

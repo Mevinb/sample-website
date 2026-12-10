@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { BrandMark } from "./brand-logo";
 import type { ReactNode } from "react";
 
 export function ButtonLink({
@@ -47,7 +48,7 @@ export function ClosingCTA() {
   return (
     <section className="closing container">
       <div className="closing-mark" aria-hidden="true">
-        +
+        <BrandMark />
       </div>
       <div>
         <p className="eyebrow">YOUR NEXT CHAPTER</p>

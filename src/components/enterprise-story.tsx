@@ -161,13 +161,13 @@ export function EnterpriseStory() {
               STRATEGIC BUSINESS CONSULTANCY
             </p>
             <h1>
-              Ambition,
+              A clear direction.
               <br />
-              with a <span className="gold-text">way forward.</span>
+              <span className="accent-text">For your business.</span>
             </h1>
             <p className="hero-description">
-              Turning ambition into bankable, scalable enterprises. Expert
-              advisory. Practical education. A clear path to your next chapter.
+              Project finance, business strategy and practical entrepreneurship
+              training. Find the expertise to take your next step.
             </p>
             <div className="hero-actions">
               <ButtonLink href="/consulting">Explore Consulting</ButtonLink>
@@ -201,7 +201,7 @@ export function EnterpriseStory() {
         </div>
         <div className="scene-sticky">
           <div className="scene-topline">
-            <span>YOUR AMBITION. OUR PERSPECTIVE.</span>
+            <span>A CLEARER DIRECTION FOR YOUR BUSINESS.</span>
             <CubeIcon size={18} weight="light" />
           </div>
           <div
@@ -228,7 +228,7 @@ export function EnterpriseStory() {
             >
               <Image
                 src="/images/scene-poster.webp"
-                alt="A sculptural business plan with ascending navy and gold columns, representing structured business growth"
+                alt="A teal and silver compass sculpture representing clear business direction"
                 fill
                 sizes="(max-width: 767px) 100vw, 55vw"
                 priority

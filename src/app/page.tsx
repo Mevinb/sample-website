@@ -1,7 +1,9 @@
-import Image from "next/image";
 import Link from "next/link";
+import { ClientShowcase } from "@/components/client-showcase";
 import { EnterpriseStory } from "@/components/enterprise-story";
+import { BrandMark } from "@/components/brand-logo";
 import { ButtonLink, ClosingCTA } from "@/components/ui";
+import { services, offers, currency } from "@/lib/content";
 import {
   ChartLineUpIcon,
   GraduationCapIcon,
@@ -10,8 +12,7 @@ import {
   StorefrontIcon,
   LightbulbIcon,
   GlobeHemisphereWestIcon,
-  FilesIcon,
-  CompassToolIcon,
+  CheckIcon,
 } from "@phosphor-icons/react/dist/ssr";
 
 export default function Home() {
@@ -24,76 +25,84 @@ export default function Home() {
             <strong>
               ₹2 Cr<span>+</span>
             </strong>
-            <p>MSME & agri capital focus</p>
+            <p>MSME & agricultural loan focus</p>
           </div>
           <div>
             <strong>Bank-ready</strong>
-            <p>DPRs & feasibility studies</p>
+            <p>Project reports & feasibility studies</p>
           </div>
           <div>
-            <strong>30 sessions</strong>
-            <p>Practical entrepreneurship</p>
+            <strong>30 live sessions</strong>
+            <p>Practical entrepreneurship education</p>
           </div>
           <div>
-            <strong>Kochi. Beyond.</strong>
-            <p>Rooted in Kerala. Built for growth.</p>
+            <strong>Edappally, Kochi</strong>
+            <p>A local partner. A wider perspective.</p>
           </div>
         </div>
       </section>
-      <section className="section container pillars-section">
+      <section className="section container pathways-section">
         <div className="section-heading">
-          <p className="eyebrow">TWO PILLARS. ONE PURPOSE.</p>
+          <p className="eyebrow">A PARTNER FOR YOUR NEXT MOVE</p>
           <h2>
-            Good advice opens doors.
+            Two ways forward.
             <br />
-            Great execution moves you forward.
+            <span className="accent-text">One clear purpose.</span>
           </h2>
           <p>
-            Whether you’re building your first venture or planning your next
-            expansion, we bring clarity to the decisions that matter.
+            Expert support for your business. Practical knowledge for your
+            journey as a founder.
           </p>
         </div>
-        <div className="pillars-grid">
-          <article className="pillar consulting-pillar">
-            <div className="pillar-icon">
+        <div className="pathways-grid">
+          <article className="pathway-advisory">
+            <div className="pathway-top">
               <ChartLineUpIcon size={32} weight="light" />
+              <span>CONSULTING</span>
             </div>
-            <p className="small-label">FOR BUSINESSES READY TO GROW</p>
             <h3>
-              Expertise for your
+              Good decisions.
               <br />
-              next big move.
+              Stronger businesses.
             </h3>
             <p>
-              From project finance and market studies to business setup and
-              financial systems. Advisory that stays with you from plan to
-              practice.
+              Bring your capital, markets and operations into focus with advice
+              grounded in real business experience.
             </p>
-            <div className="pillar-tags">
-              <span>Project finance</span>
-              <span>Business strategy</span>
-              <span>Execution</span>
+            <div className="pathway-points">
+              <span>
+                <CheckIcon size={16} /> Project finance & DPRs
+              </span>
+              <span>
+                <CheckIcon size={16} /> Setup, systems & growth
+              </span>
             </div>
             <ButtonLink href="/consulting">Explore Consulting</ButtonLink>
+            <span className="pathway-watermark" aria-hidden="true">
+              <BrandMark />
+            </span>
           </article>
-          <article className="pillar academy-pillar">
-            <div className="pillar-icon">
+          <article className="pathway-academy">
+            <div className="pathway-top">
               <GraduationCapIcon size={32} weight="light" />
+              <span>BUSINESS ACADEMY</span>
             </div>
-            <p className="small-label">FOR FOUNDERS READY TO BUILD</p>
             <h3>
               Learn the business
               <br />
-              of doing business.
+              of building a business.
             </h3>
             <p>
-              30 live sessions. Real operating experience. Practical frameworks
-              to turn your entrepreneurial ambition into a business that lasts.
+              30 live sessions to connect your ambition with the financial,
+              operational and commercial skills you need.
             </p>
-            <div className="pillar-tags">
-              <span>Live learning</span>
-              <span>Practical tools</span>
-              <span>Founder mindset</span>
+            <div className="academy-preview">
+              <strong>30</strong>
+              <span>
+                live sessions
+                <br />
+                six practical modules
+              </span>
             </div>
             <ButtonLink href="/academy" secondary>
               Explore the Academy
@@ -101,93 +110,140 @@ export default function Home() {
           </article>
         </div>
       </section>
-      <section className="section why-section">
-        <div className="container why-grid">
-          <div className="why-image">
-            <Image
-              src="/images/consulting.webp"
-              alt="Illustrative business planning documents, a navy portfolio and a brass pen"
-              fill
-              sizes="(max-width: 767px) 100vw, 45vw"
-            />
-            <span className="image-caption">
-              A considered approach. A practical way forward.
-            </span>
-          </div>
-          <div className="why-copy">
+      <section className="home-services">
+        <div className="container">
+          <div className="section-heading">
             <h2>
-              Grounded in experience.
+              The right expertise,
               <br />
-              Focused on your business.
+              at the right turn.
             </h2>
             <p>
-              Real operations teach lessons that theory cannot. We bring that
-              perspective to every project and every classroom.
+              From your first project plan to your next phase of expansion, find
+              the support your business needs.
             </p>
-            <div className="reason">
-              <CompassToolIcon size={26} weight="light" />
-              <div>
-                <h3>Advice built on doing</h3>
-                <p>
-                  Hands-on experience across consulting, engineering and
-                  business operations.
-                </p>
-              </div>
-            </div>
-            <div className="reason">
-              <FilesIcon size={26} weight="light" />
-              <div>
-                <h3>Precision from the outset</h3>
-                <p>
-                  Research-led reports and structured financial projections that
-                  bring your project into focus.
-                </p>
-              </div>
-            </div>
-            <div className="reason">
-              <ChartLineUpIcon size={26} weight="light" />
-              <div>
-                <h3>Beyond the business plan</h3>
-                <p>
-                  Practical support across setup, systems, distribution and the
-                  next stage of growth.
-                </p>
-              </div>
-            </div>
-            <Link href="/about" className="underlined-link">
-              Get to know Prime Axis
-            </Link>
+          </div>
+          <div className="home-service-grid">
+            {services.map((service, i) => (
+              <Link
+                href={`/consulting#${service.id}`}
+                className="home-service"
+                key={service.id}
+              >
+                <span className="service-index">0{i + 1}</span>
+                <div>
+                  <h3>{service.name}</h3>
+                  <p>{service.short}</p>
+                </div>
+                <span className="service-plus" aria-hidden="true">
+                  +
+                </span>
+              </Link>
+            ))}
           </div>
         </div>
       </section>
-      <section className="section container sectors">
-        <div className="section-heading">
+      <section className="section container brand-story">
+        <div className="brand-story-art">
+          <div className="brand-art-axis axis-horizontal" />
+          <div className="brand-art-axis axis-vertical" />
+          <span className="compass-label compass-north">N</span>
+          <span className="compass-label compass-east">E</span>
+          <BrandMark />
+          <div className="brand-art-caption">
+            A clear direction changes everything.
+          </div>
+        </div>
+        <div className="brand-story-copy">
+          <p className="eyebrow">THE PRIME AXIS PERSPECTIVE</p>
           <h2>
-            Different industries.
-            <br />
-            The same commitment to clarity.
+            Ambition needs
+            <br />a sense of direction.
           </h2>
           <p>
-            Our advisory adapts to your business, your market and your
-            ambitions.
+            We help you see the whole picture: the opportunity, the numbers, the
+            decisions and the practical steps ahead.
+          </p>
+          <div className="home-principles">
+            <div>
+              <span>01</span>
+              <h3>Experience behind the advice.</h3>
+              <p>
+                Hands-on knowledge of building and operating real enterprises.
+              </p>
+            </div>
+            <div>
+              <span>02</span>
+              <h3>Clarity before commitment.</h3>
+              <p>
+                Research, financial projections and practical roadmaps to guide
+                your decisions.
+              </p>
+            </div>
+            <div>
+              <span>03</span>
+              <h3>Support beyond the plan.</h3>
+              <p>A partner across setup, systems, market access and growth.</p>
+            </div>
+          </div>
+          <Link href="/about" className="underlined-link">
+            Meet Prime Axis Solutions
+          </Link>
+        </div>
+      </section>
+      <ClientShowcase />
+      <section className="sector-section">
+        <div className="container">
+          <div className="section-heading">
+            <h2>
+              Your industry.
+              <br />
+              Our full attention.
+            </h2>
+            <p>
+              Focused advisory for businesses at different stages, across
+              different markets.
+            </p>
+          </div>
+          <div className="sector-list">
+            {[
+              [PlantIcon, "Food processing & agro-industries"],
+              [BuildingsIcon, "Manufacturing & engineering"],
+              [StorefrontIcon, "Commercial MSMEs"],
+              [GlobeHemisphereWestIcon, "Retail, FMCG & exports"],
+              [LightbulbIcon, "Startups & emerging ventures"],
+            ].map(([Icon, label]) => {
+              const SectorIcon = Icon as typeof PlantIcon;
+              return (
+                <Link href="/consulting" key={label as string}>
+                  <SectorIcon size={27} weight="light" />
+                  <span>{label as string}</span>
+                </Link>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+      <section className="container home-webinar">
+        <div>
+          <span className="small-label">START WITH A CONVERSATION</span>
+          <h2>
+            A fresh perspective
+            <br />
+            on entrepreneurship.
+          </h2>
+          <p>
+            Get to know the Prime Axis approach in our introductory business
+            webinar.
           </p>
         </div>
-        <div className="sector-list">
-          {[
-            [PlantIcon, "Food processing & agro-industries"],
-            [BuildingsIcon, "Manufacturing & engineering"],
-            [StorefrontIcon, "Commercial MSMEs"],
-            [GlobeHemisphereWestIcon, "Retail, FMCG & exports"],
-            [LightbulbIcon, "Startups & emerging ventures"],
-          ].map(([Icon, label]) => {
-            const SectorIcon = Icon as typeof PlantIcon;
-            return (
-              <Link href="/consulting" key={label as string}>
-                <SectorIcon size={26} weight="light" />
-                <span>{label as string}</span>
-              </Link>
-            );
-          })}
+        <div className="home-webinar-action">
+          <span className="home-webinar-price">
+            {currency(offers.webinar)}
+            <small>Introductory webinar</small>
+          </span>
+          <ButtonLink href="/academy">Discover the Webinar</ButtonLink>
+          <p>Date to be announced</p>
         </div>
       </section>
       <ClosingCTA />

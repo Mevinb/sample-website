@@ -40,7 +40,7 @@ try {
   }
   for (const route of ["consulting", "academy", "about", "contact"]) {
     await page.goto(`${baseURL}/${route}`);
-    for (const image of await page.locator("img").all())
+    for (const image of await page.locator("img:visible").all())
       await image.scrollIntoViewIfNeeded();
     await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
     await page.screenshot({

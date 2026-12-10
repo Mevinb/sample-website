@@ -2,6 +2,7 @@
 
 import dynamic from "next/dynamic";
 import Link from "next/link";
+import { BrandLogo } from "./brand-logo";
 import {
   Component,
   useCallback,
@@ -135,7 +136,9 @@ export function IntroCinematic() {
     const reveal = element.querySelector(".film-brand-reveal");
     const welcome = element.querySelector(".film-welcome");
     const bars = element.querySelectorAll(".film-letterbox");
-    const openingScale = window.matchMedia("(max-width: 767px)").matches ? 0.5 : 1;
+    const openingScale = window.matchMedia("(max-width: 767px)").matches
+      ? 0.5
+      : 1;
     gsap.registerPlugin(ScrollTrigger);
     const film = gsap.timeline({
       scrollTrigger: {
@@ -168,7 +171,11 @@ export function IntroCinematic() {
         },
         0,
       )
-      .to(welcome, { autoAlpha: 0, duration: 0.6 * openingScale }, 1.7 * openingScale)
+      .to(
+        welcome,
+        { autoAlpha: 0, duration: 0.6 * openingScale },
+        1.7 * openingScale,
+      )
       .to(captions[0], { autoAlpha: 1, y: 0, duration: 0.65 }, 3.25)
       .to(captions[0], { autoAlpha: 0, y: -12, duration: 0.5 }, 5.7)
       .to(captions[1], { autoAlpha: 1, y: 0, duration: 0.65 }, 6.2)
@@ -250,7 +257,7 @@ export function IntroCinematic() {
                 />
                 <div className="film-top">
                   <span className="film-wordmark">
-                    PRIME AXIS <small>SOLUTIONS</small>
+                    <BrandLogo light />
                   </span>
                   <div className="film-controls">
                     <button

@@ -8,6 +8,7 @@ import {
   EnvelopeSimpleIcon,
   ClockIcon,
   PhoneIcon,
+  CompassIcon,
 } from "@phosphor-icons/react/dist/ssr";
 
 export const metadata: Metadata = {
@@ -18,31 +19,46 @@ export const metadata: Metadata = {
 
 export default function Contact() {
   return (
-    <>
+    <div className="interior-page contact-page">
       <PageIntro
         eyebrow="LET’S START A CONVERSATION"
         title={
           <>
             Your next chapter
             <br />
-            <span className="gold-text">starts with clarity.</span>
+            <span className="accent-text">starts with clarity.</span>
           </>
         }
       >
-        Tell us where you are and where you want to go. We’ll help you
-        understand the way forward.
+        A new venture, an expansion plan or a question about the Academy. Tell
+        us what’s ahead, and let’s explore the next step.
       </PageIntro>
       <section className="container contact-layout">
         <aside className="contact-details">
-          <h2>
-            Good advice begins
-            <br />
-            with listening.
-          </h2>
-          <p>
-            Connect with our Edappally team for project advisory, business setup
-            or entrepreneurship education.
-          </p>
+          <div className="contact-intro">
+            <CompassIcon size={32} weight="light" />
+            <h2>
+              Good advice begins
+              <br />
+              with listening.
+            </h2>
+            <p>
+              Connect with our Edappally team for project advisory, business
+              setup or entrepreneurship education.
+            </p>
+          </div>
+          <div className="contact-item">
+            <EnvelopeSimpleIcon size={23} weight="light" />
+            <div>
+              <h3>Write to us</h3>
+              <a href={`mailto:${company.consultingEmail}`}>
+                {company.consultingEmail}
+              </a>
+              <a href={`mailto:${company.academyEmail}`}>
+                {company.academyEmail}
+              </a>
+            </div>
+          </div>
           <div className="contact-item">
             <MapPinIcon size={23} weight="light" />
             <div>
@@ -55,18 +71,6 @@ export default function Contact() {
               <span className="pending-note">
                 Street address and office map pending confirmation.
               </span>
-            </div>
-          </div>
-          <div className="contact-item">
-            <EnvelopeSimpleIcon size={23} weight="light" />
-            <div>
-              <h3>Write to us</h3>
-              <a href={`mailto:${company.consultingEmail}`}>
-                {company.consultingEmail}
-              </a>
-              <a href={`mailto:${company.academyEmail}`}>
-                {company.academyEmail}
-              </a>
             </div>
           </div>
           <div className="contact-item">
@@ -94,7 +98,7 @@ export default function Contact() {
           </div>
           <div className="map-placeholder">
             <div className="map-pattern" aria-hidden="true" />
-            <MapPinIcon size={32} weight="light" />
+            <MapPinIcon size={30} weight="light" />
             <strong>Edappally, Kochi</strong>
             <span>
               Office map will appear here once
@@ -113,6 +117,6 @@ export default function Contact() {
           <EnquiryForm />
         </Suspense>
       </section>
-    </>
+    </div>
   );
 }
