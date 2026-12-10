@@ -1,5 +1,6 @@
 "use client";
 
+import { AmbientMotion } from "./ambient-motion";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { Environment, Lightformer, RoundedBox } from "@react-three/drei";
 import { useEffect, useMemo, useRef, type RefObject } from "react";
@@ -12,11 +13,12 @@ import {
   type Points,
 } from "three";
 
-export type FilmState = { time: number };
+export type FilmState = { time: number; idleTime: number };
 type Props = {
   state: RefObject<FilmState>;
   onReady: () => void;
   onFailure: () => void;
+  paused: boolean;
 };
 const smooth = (a: number, b: number, t: number) =>
   MathUtils.smoothstep(t, a, b);
@@ -64,8 +66,12 @@ function BrandMark({ state }: Pick<Props, "state">) {
       child.position.z = (1 - assemble) * (i - 1) * 1.8;
       child.rotation.y = (1 - assemble) * (i - 1) * 0.8;
     });
-    beams.current.rotation.y = -0.4 + smooth(0, 9, t) * 0.48;
-    beams.current.position.y = Math.sin(t * 0.5) * 0.035;
+    beams.current.rotation.y =
+      -0.4 +
+      smooth(0, 9, t) * 0.48 +
+      Math.sin(state.current.idleTime * 0.32) * 0.12;
+    beams.current.position.y =
+      Math.sin(t * 0.5 + state.current.idleTime * 0.75) * 0.09;
   });
   return (
     <group ref={beams}>
@@ -119,8 +125,9 @@ function OrbitalAssembly({
   useFrame(() => {
     const t = state.current.time;
     if (rings.current) {
-      rings.current.rotation.y = t * 0.09;
-      rings.current.rotation.z = -0.15 + t * 0.035;
+      rings.current.rotation.y = t * 0.09 + state.current.idleTime * 0.055;
+      rings.current.rotation.z =
+        -0.15 + t * 0.035 + Math.sin(state.current.idleTime * 0.35) * 0.07;
       rings.current.children.forEach((child, i) => {
         child.rotation.x = MathUtils.lerp(
           1.3 + i * 0.9,
@@ -137,7 +144,8 @@ function OrbitalAssembly({
     }
     if (documents.current)
       documents.current.children.forEach((child, i) => {
-        const theta = i * Math.PI * 0.4 + t * 0.16;
+        const theta =
+          i * Math.PI * 0.4 + t * 0.16 + state.current.idleTime * 0.045;
         const radius = MathUtils.lerp(3.8, 6, smooth(5, 9, t));
         child.position.set(
           Math.cos(theta) * radius,
@@ -145,13 +153,14 @@ function OrbitalAssembly({
           Math.sin(theta) * radius - 0.5,
         );
         child.rotation.set(
-          Math.sin(t * 0.25 + i) * 0.2,
+          Math.sin(t * 0.25 + i + state.current.idleTime * 0.4) * 0.2,
           -theta + Math.PI / 2,
           (i % 2 ? -1 : 1) * 0.18,
         );
         child.scale.setScalar(1 - smooth(6.2, 9, t) * 0.7);
       });
-    if (dust.current) dust.current.rotation.y = t * 0.014;
+    if (dust.current)
+      dust.current.rotation.y = t * 0.014 + state.current.idleTime * 0.012;
   });
   return (
     <>
@@ -354,6 +363,7 @@ export default function CinematicScene(props: Props) {
         <planeGeometry args={[100, 100]} />
         <meshStandardMaterial color="#07121e" metalness={0.6} roughness={0.3} />
       </mesh>
+      <AmbientMotion state={props.state} paused={props.paused} />
       <CameraRig {...props} />
     </Canvas>
   );

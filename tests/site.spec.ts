@@ -324,3 +324,26 @@ test("mobile has a compact tap-driven journey and visible touch controls", async
   await expect(page.locator("canvas")).toBeVisible();
   await expect(page.locator(".mobile-quick-action")).toBeVisible();
 });
+
+test("home sculpture has idle animation with an accessible pause control", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  await expect(page.locator(".scene-poster")).toHaveClass(/is-hidden/);
+  await page.waitForTimeout(800);
+  const canvas = page.locator("canvas");
+  const initial = await canvas.screenshot();
+  await page.waitForTimeout(900);
+  expect(initial.equals(await canvas.screenshot())).toBe(false);
+  await page.getByRole("button", { name: "Pause motion", exact: true }).click();
+  await expect(
+    page.getByRole("button", { name: "Resume motion", exact: true }),
+  ).toBeVisible();
+  await page
+    .getByRole("button", { name: "Resume motion", exact: true })
+    .click();
+  await expect(
+    page.getByRole("button", { name: "Pause motion", exact: true }),
+  ).toBeVisible();
+});

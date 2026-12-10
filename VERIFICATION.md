@@ -8,19 +8,25 @@ The opening now explains the consultancy and offers direct service/contact navig
 
 New regression checks cover the untouched first screen at 1920×1080, 1366×768, 390×844 and 360×640; both actions remain inside the viewport. They also verify reversing to the initial state restores the actions and clicking either action navigates without completing the intro. Desktop and both phone-size first-screen screenshots were reviewed.
 
-The expanded suite has 19 cases. Eighteen passed in the first run; an ambiguous test locator was narrowed to the named scroll region and its test was rerun successfully. No application defect was hidden by that locator change.
+The current suite has 21 cases, all passing. Idle-motion checks compare rendered frames on desktop and mobile, verify fixed action positions, and verify pause/resume without changing story progress.
 
 ## Build and automated checks
 
 - Production build and generated-route TypeScript checks passed.
-- Playwright Chromium: **17 tests passed**, final functional run 50.1 seconds.
+- Playwright Chromium: **21 tests passed**, final functional run approximately 1.2 minutes.
 - Desktop and portrait screenshot/recording scripts completed with **zero JavaScript page errors**.
 - Both cinematic and main-site screenshots were visually inspected. The mobile model/brand separation and fixed-toolbar backgrounds were refined after inspection.
+
+## Ambient animation revision
+
+The introductory monogram floats gently; orbital rings rotate, documents drift and particles move while the visitor is idle. The home-page sculpture also floats and turns subtly. Scroll arrows provide a small directional cue. Headlines, service copy and action buttons stay stationary.
+
+Both views provide pause controls, including on mobile. The ambient clock is independent from the GSAP scroll timeline, so idle animation does not advance the story or hide the opening actions. Reduced motion remains respected. Frame comparisons confirmed visible idle movement, unchanged button positions, complete pause and successful resume in desktop/mobile browser viewports.
 
 ## Cinematic behaviour checked
 
 - Native scroll advances and reverses the camera, geometry and caption timeline.
-- Progress remains stationary when scrolling stops; the intro does not autoplay.
+- Story progress remains stationary when scrolling stops. Gentle object rotation, floating and particle drift continue independently until paused; the scroll narrative does not autoplay.
 - Keyboard Page Down advances the introduction.
 - A simulated finger swipe advances it in a touch-enabled mobile context.
 - The final reveal offers entry to the website; Skip and Escape release it immediately.
@@ -44,7 +50,7 @@ The expanded suite has 19 cases. Eighteen passed in the first run; an ambiguous 
 
 The mobile page no longer repeats four full-height pinned story sections. It uses four stage buttons below a compact model. Text, service detail, form labels, inputs, choice controls and footer links use larger mobile sizing. An enquiry CTA stays within reach except on the contact form page.
 
-Mobile scene DPR is capped at 1.2. The intro uses 70 particles, lower ring tessellation and a 64px environment map; the home scene uses 512px shadow maps. Rendering happens on demand during interaction rather than in a continuous idle loop. Reduced motion avoids loading the renderer.
+Mobile scene DPR is capped at 1.2. The intro uses 70 particles, lower ring tessellation and a 64px environment map; the home scene uses 512px shadow maps. Ambient motion uses a separate clock and paced frame requests while the canvas is visible: 24 FPS for smaller canvases and 30 FPS for larger ones. IntersectionObserver and page visibility events suspend that clock when it is offscreen or the tab is hidden. Pause controls stop ambient motion without advancing the scroll story. Reduced motion avoids loading the renderer.
 
 ## Local lab observations
 

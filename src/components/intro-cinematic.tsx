@@ -12,7 +12,12 @@ import {
 } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ArrowDownIcon, PlayIcon, XIcon } from "@phosphor-icons/react";
+import {
+  ArrowDownIcon,
+  PlayIcon,
+  PauseIcon,
+  XIcon,
+} from "@phosphor-icons/react";
 import type { FilmState } from "./cinematic-scene";
 
 const CinematicScene = dynamic(() => import("./cinematic-scene"), {
@@ -41,13 +46,14 @@ export function IntroCinematic() {
   const trigger = useRef<HTMLButtonElement>(null);
   const progress = useRef<HTMLDivElement>(null);
   const timeline = useRef<gsap.core.Timeline | null>(null);
-  const state = useRef<FilmState>({ time: 0 });
+  const state = useRef<FilmState>({ time: 0, idleTime: 0 });
   const scroller = useRef<HTMLDivElement>(null);
   const rail = useRef<HTMLDivElement>(null);
   const replaying = useRef(false);
   const [open, setOpen] = useState(false);
   const [available, setAvailable] = useState(false);
   const [ready, setReady] = useState(false);
+  const [motionPaused, setMotionPaused] = useState(false);
 
   const finish = useCallback(() => {
     timeline.current?.kill();
@@ -183,6 +189,8 @@ export function IntroCinematic() {
 
   function replay() {
     replaying.current = true;
+    setMotionPaused(false);
+    state.current.idleTime = 0;
     state.current.time = 0;
     setReady(false);
     setOpen(true);
@@ -200,6 +208,7 @@ export function IntroCinematic() {
       <dialog
         ref={dialog}
         className="cinematic-overlay"
+        data-motion-paused={motionPaused}
         aria-label="Prime Axis introductory film"
         onCancel={(event) => {
           event.preventDefault();
@@ -223,6 +232,7 @@ export function IntroCinematic() {
                   <FilmBoundary onFailure={failed}>
                     <CinematicScene
                       state={state}
+                      paused={motionPaused}
                       onReady={loaded}
                       onFailure={failed}
                     />
@@ -242,6 +252,25 @@ export function IntroCinematic() {
                     PRIME AXIS <small>SOLUTIONS</small>
                   </span>
                   <div className="film-controls">
+                    <button
+                      className="film-motion-toggle"
+                      aria-label={
+                        motionPaused
+                          ? "Resume ambient animation"
+                          : "Pause ambient animation"
+                      }
+                      aria-pressed={motionPaused}
+                      onClick={() => setMotionPaused(!motionPaused)}
+                    >
+                      {motionPaused ? (
+                        <PlayIcon size={16} />
+                      ) : (
+                        <PauseIcon size={16} />
+                      )}
+                      <span>
+                        {motionPaused ? "Resume motion" : "Pause motion"}
+                      </span>
+                    </button>
                     <button className="film-skip" onClick={finish} autoFocus>
                       Skip intro
                       <XIcon size={15} />

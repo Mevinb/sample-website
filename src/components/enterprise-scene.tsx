@@ -1,5 +1,6 @@
 "use client";
 
+import { AmbientMotion } from "./ambient-motion";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { RoundedBox, OrthographicCamera } from "@react-three/drei";
 import { useEffect, useMemo, useRef, type RefObject } from "react";
@@ -10,11 +11,13 @@ export type SceneState = {
   pointerX: number;
   pointerY: number;
   orbit: number;
+  idleTime: number;
 };
 type Props = {
   state: RefObject<SceneState>;
   onFailure: () => void;
   onReady: () => void;
+  paused: boolean;
 };
 const navy = "#213e54";
 const gold = "#bb965c";
@@ -48,7 +51,7 @@ function Block({
   );
 }
 
-function Sculpture({ state }: Pick<Props, "state">) {
+function Sculpture({ state, paused }: Pick<Props, "state" | "paused">) {
   const root = useRef<Group>(null);
   const columns = useRef<Group>(null);
   const pages = useRef<Group>(null);
@@ -78,7 +81,13 @@ function Sculpture({ state }: Pick<Props, "state">) {
     )
       return;
     const { phase, pointerX, pointerY, orbit } = state.current;
-    const targetRotation = -0.16 + pointerX * 0.09 + orbit;
+    const targetRotation =
+      -0.16 +
+      pointerX * 0.09 +
+      orbit +
+      Math.sin(state.current.idleTime * 0.32) * 0.07;
+    root.current.position.y =
+      -0.5 + Math.sin(state.current.idleTime * 0.75) * 0.055;
     const angle = 0.55 + phase * 0.075;
     cameraTarget.set(
       Math.sin(angle) * 10.6,
@@ -106,15 +115,17 @@ function Sculpture({ state }: Pick<Props, "state">) {
         0.25 + i * 0.105 + (1 - MathUtils.clamp(phase, 0, 1)) * i * 0.35;
     });
     ring.current.scale.setScalar(MathUtils.clamp((phase - 0.6) / 1.4, 0.01, 1));
-    ring.current.rotation.z = 0.22 + phase * 0.12;
+    ring.current.rotation.z =
+      0.22 + phase * 0.12 + Math.sin(state.current.idleTime * 0.4) * 0.09;
     satellite.current.scale.setScalar(
       MathUtils.clamp((phase - 1.5) / 1.5, 0.01, 1),
     );
     if (
-      Math.abs(previous.current.phase - phase) > 0.0001 ||
-      Math.abs(root.current.rotation.y - targetRotation) > 0.0001 ||
-      camera.position.distanceTo(cameraTarget) > 0.001 ||
-      Math.abs(root.current.rotation.x - pointerY * 0.025) > 0.0001
+      paused &&
+      (Math.abs(previous.current.phase - phase) > 0.0001 ||
+        Math.abs(root.current.rotation.y - targetRotation) > 0.0001 ||
+        camera.position.distanceTo(cameraTarget) > 0.001 ||
+        Math.abs(root.current.rotation.x - pointerY * 0.025) > 0.0001)
     )
       invalidate();
     previous.current = { phase, x: pointerX, y: pointerY };
@@ -234,7 +245,7 @@ function Sculpture({ state }: Pick<Props, "state">) {
   );
 }
 
-function FrameDriver({ state, onReady, onFailure }: Props) {
+function FrameDriver({ state, onReady, onFailure, paused }: Props) {
   const { gl, invalidate } = useThree();
   useEffect(() => {
     const lost = (event: Event) => {
@@ -251,7 +262,7 @@ function FrameDriver({ state, onReady, onFailure }: Props) {
       window.removeEventListener("prime-axis:render", render);
     };
   }, [gl, invalidate, onReady, onFailure]);
-  return <Sculpture state={state} />;
+  return <Sculpture state={state} paused={paused} />;
 }
 
 export default function EnterpriseScene(props: Props) {
@@ -288,6 +299,7 @@ export default function EnterpriseScene(props: Props) {
         shadow-bias={-0.001}
       />
       <directionalLight position={[5, 3, -3]} intensity={1.7} color="#e5edff" />
+      <AmbientMotion state={props.state} paused={props.paused} />
       <FrameDriver {...props} />
       <mesh
         rotation={[-Math.PI / 2, 0, 0]}

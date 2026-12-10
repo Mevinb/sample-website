@@ -291,3 +291,47 @@ test("opening-screen actions reach services and consultation without playing the
     "hidden",
   );
 });
+
+test("landing objects animate while idle, keep actions steady, and can be paused", async ({
+  page,
+}) => {
+  for (const viewport of [
+    { width: 1366, height: 768 },
+    { width: 390, height: 844 },
+  ]) {
+    await page.setViewportSize(viewport);
+    await page.goto("/");
+    const film = page.getByRole("dialog", {
+      name: "Prime Axis introductory film",
+    });
+    await expect(film).toBeVisible();
+    await expect(film.locator(".film-loading")).toHaveCount(0);
+    await page.waitForTimeout(700);
+    const canvas = film.locator("canvas");
+    const action = film.getByRole("link", {
+      name: "Explore Services",
+      exact: true,
+    });
+    const rect = await action.boundingBox();
+    const first = await canvas.screenshot();
+    await page.waitForTimeout(900);
+    const second = await canvas.screenshot();
+    expect(first.equals(second)).toBe(false);
+    expect(await action.boundingBox()).toEqual(rect);
+    expect(
+      await film
+        .locator(".film-scroll-container")
+        .evaluate((node) => node.scrollTop),
+    ).toBe(0);
+    await film.getByRole("button", { name: "Pause ambient animation" }).click();
+    await page.waitForTimeout(350);
+    const paused = await canvas.screenshot();
+    await page.waitForTimeout(500);
+    expect(paused.equals(await canvas.screenshot())).toBe(true);
+    await film
+      .getByRole("button", { name: "Resume ambient animation" })
+      .click();
+    await page.waitForTimeout(600);
+    expect(paused.equals(await canvas.screenshot())).toBe(false);
+  }
+});

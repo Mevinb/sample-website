@@ -13,6 +13,8 @@ import {
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
+  PauseIcon,
+  PlayIcon,
   ArrowDownIcon,
   CubeIcon,
   ArrowClockwiseIcon,
@@ -49,6 +51,7 @@ export function EnterpriseStory() {
     pointerX: 0,
     pointerY: 0,
     orbit: 0,
+    idleTime: 0,
   });
   const [enabled, setEnabled] = useState(false);
   const [ready, setReady] = useState(false);
@@ -145,7 +148,11 @@ export function EnterpriseStory() {
   }, [enabled, ready, paused, introPlaying, compact, mobileStage]);
 
   return (
-    <div className={`story-wrap ${!enabled ? "static-story" : ""}`} ref={root}>
+    <div
+      className={`story-wrap ${!enabled ? "static-story" : ""}`}
+      data-motion-paused={paused}
+      ref={root}
+    >
       <div className="story-grid container">
         <div className="story-copy">
           <section className="hero-content">
@@ -232,6 +239,7 @@ export function EnterpriseStory() {
                 <SceneBoundary onFailure={fail}>
                   <EnterpriseScene
                     state={state}
+                    paused={paused}
                     onReady={loaded}
                     onFailure={fail}
                   />
@@ -257,6 +265,15 @@ export function EnterpriseStory() {
                 <ArrowCounterClockwiseIcon size={17} />
               </button>
               <span>EXPLORE IN 3D</span>
+              {compact && (
+                <button
+                  aria-label={paused ? "Resume motion" : "Pause motion"}
+                  aria-pressed={paused}
+                  onClick={() => setPaused(!paused)}
+                >
+                  {paused ? <PlayIcon size={16} /> : <PauseIcon size={16} />}
+                </button>
+              )}
               <button
                 aria-label="Rotate model right"
                 onClick={() => {

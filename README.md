@@ -48,7 +48,8 @@ The Three.js sculpture is abstract business planning: layered documents, ascendi
 - Desktop home content retains its scroll-linked sculpture with camera movement and explicit rotate controls.
 - Mobile home content uses a compact model with four tappable stages, not a long pinned story. The stage buttons support keyboard arrows, Home and End.
 - Mobile typography, service accordions, forms, footers and touch targets have dedicated layouts. A fixed enquiry CTA is shown except on the contact page.
-- Mobile rendering caps DPR at 1.2, uses a 64px intro environment, fewer particles/ring segments, and 512px home-scene shadows. Only one canvas is mounted while the intro is open. Both scenes render on demand.
+- Mobile rendering caps DPR at 1.2, uses a 64px intro environment, fewer particles/ring segments, and 512px home-scene shadows. Only one canvas is mounted while the intro is open. A separate ambient clock adds gentle object drift without advancing the scroll story. Ambient frames are requested at 24 FPS for smaller canvases and 30 FPS for larger ones; it stops while offscreen, in a hidden tab or paused.
+- Pause controls are available in the intro and on the home model, including mobile. Scroll cues animate gently while copy and action buttons stay fixed.
 - Reduced motion and unavailable WebGL bypass the intro; context loss releases the dialog. The main site retains its static sculpture fallback. No sound or external video download is required.
 - `public/images/scene-poster.webp` is captured from the actual home scene. Regenerate it with `pnpm capture` when geometry changes.
 
@@ -61,7 +62,7 @@ pnpm exec playwright install chromium --only-shell
 pnpm test:e2e
 ```
 
-The Playwright suite runs against a production server, starting it when no server is already available. It covers routes, links, image loading, responsive widths, mobile navigation, service preselection, validation, local-only submission, registration prices, modal focus, carousel/accordion keyboard interaction, reduced motion, WebGL loss and axe accessibility checks. The cinematic suite additionally verifies bidirectional scrubbing, stationary frames without scrolling, keyboard/touch input, skip/replay, context loss, storage failure and portrait layout.
+The Playwright suite runs against a production server, starting it when no server is already available. It covers routes, links, image loading, responsive widths, mobile navigation, service preselection, validation, local-only submission, registration prices, modal focus, carousel/accordion keyboard interaction, reduced motion, WebGL loss and axe accessibility checks. The cinematic suite additionally verifies bidirectional scrubbing, stationary story progress without scrolling, visible idle object motion, pause/resume, keyboard/touch input, skip/replay, context loss, storage failure and portrait layout.
 
 `pnpm capture` saves representative screenshots under `artifacts/` and the sculpture fallback. Use `pnpm review:performance` for local laboratory navigation/layout metrics. See `VERIFICATION.md` for the actual verified results and limits.
 
