@@ -1,6 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import Link from "next/link";
 import {
   Component,
   useCallback,
@@ -126,6 +127,7 @@ export function IntroCinematic() {
     const element = dialog.current;
     const captions = element.querySelectorAll(".film-caption");
     const reveal = element.querySelector(".film-brand-reveal");
+    const welcome = element.querySelector(".film-welcome");
     const bars = element.querySelectorAll(".film-letterbox");
     gsap.registerPlugin(ScrollTrigger);
     const film = gsap.timeline({
@@ -139,10 +141,11 @@ export function IntroCinematic() {
       },
     });
     timeline.current = film;
+    // This is a usable landing screen at zero scroll, including before WebGL loads.
+    gsap.set(welcome, { autoAlpha: 1 });
     film
       .set(captions, { autoAlpha: 0, y: 18 })
       .set(reveal, { autoAlpha: 0, y: 18 })
-      .set(captions[0], { autoAlpha: 1, y: 0 }, 0)
       .set(element.querySelector(".film-enter"), { autoAlpha: 0, y: 10 }, 0)
       .to(
         state.current,
@@ -158,12 +161,11 @@ export function IntroCinematic() {
         },
         0,
       )
-      .to(captions[0], { autoAlpha: 1, y: 0, duration: 0.6 }, 0.5)
-      .to(captions[0], { autoAlpha: 0, y: -12, duration: 0.5 }, 2.7)
-      .to(captions[1], { autoAlpha: 1, y: 0, duration: 0.65 }, 3.25)
-      .to(captions[1], { autoAlpha: 0, y: -12, duration: 0.5 }, 5.7)
-      .to(captions[2], { autoAlpha: 1, y: 0, duration: 0.65 }, 6.2)
-      .to(captions[2], { autoAlpha: 0, y: -12, duration: 0.5 }, 8.2)
+      .to(welcome, { autoAlpha: 0, duration: 0.6 }, 1.7)
+      .to(captions[0], { autoAlpha: 1, y: 0, duration: 0.65 }, 3.25)
+      .to(captions[0], { autoAlpha: 0, y: -12, duration: 0.5 }, 5.7)
+      .to(captions[1], { autoAlpha: 1, y: 0, duration: 0.65 }, 6.2)
+      .to(captions[1], { autoAlpha: 0, y: -12, duration: 0.5 }, 8.2)
       .to(reveal, { autoAlpha: 1, y: 0, duration: 0.85 }, 8.6)
       .to(bars, { scaleY: 0, duration: 1, ease: "power2.inOut" }, 8.9)
       .to(
@@ -249,18 +251,62 @@ export function IntroCinematic() {
                 {!ready && (
                   <div className="film-loading" role="status">
                     <span />
-                    Preparing your perspective
+                    Loading 3D scene
                   </div>
                 )}
-                <div className="film-captions" aria-hidden="true">
-                  <div className="film-caption">
-                    <span>THE POSSIBILITY</span>
-                    <p>
-                      Every ambition
-                      <br />
-                      deserves <em>direction.</em>
-                    </p>
+                <section
+                  className="film-welcome"
+                  aria-labelledby="intro-heading"
+                >
+                  <p className="film-service-label">
+                    BUSINESS CONSULTANCY · KOCHI
+                  </p>
+                  <h2 id="intro-heading">
+                    Your business ambition.
+                    <br />
+                    <span>A clear way forward.</span>
+                  </h2>
+                  <p className="film-service-copy">
+                    Business loans, project reports, setup support and
+                    entrepreneurship training. Prime Axis helps you plan, build
+                    and grow.
+                  </p>
+                  <div className="film-welcome-actions">
+                    <Link
+                      href="/consulting"
+                      onClick={finish}
+                      className="film-primary-action"
+                    >
+                      Explore Services
+                    </Link>
+                    <Link
+                      href="/contact"
+                      onClick={finish}
+                      className="film-secondary-action"
+                    >
+                      Book a Consultation
+                    </Link>
                   </div>
+                  <button
+                    className="film-explore-story"
+                    onClick={() =>
+                      scroller.current?.scrollTo({
+                        top:
+                          (scroller.current.scrollHeight -
+                            scroller.current.clientHeight) *
+                          0.35,
+                        behavior: "smooth",
+                      })
+                    }
+                  >
+                    <ArrowDownIcon size={19} />
+                    <span>
+                      Or scroll to discover our approach
+                      <small>Move down to advance. Move up to go back.</small>
+                    </span>
+                  </button>
+                </section>
+                <div className="film-captions" aria-hidden="true">
                   <div className="film-caption">
                     <span>THE PERSPECTIVE</span>
                     <p>
@@ -286,7 +332,7 @@ export function IntroCinematic() {
                 <div className="film-scroll-hint">
                   <ArrowDownIcon size={18} />
                   <span>
-                    Scroll to explore
+                    Scroll down to continue
                     <span className="touch-instruction">
                       {" "}
                       · Swipe up on mobile

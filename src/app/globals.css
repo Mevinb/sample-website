@@ -3756,3 +3756,223 @@ select:focus-visible {
     padding-bottom: 76px;
   }
 }
+
+/* The untouched first screen must explain the business and offer usable routes. */
+.film-welcome {
+  position: absolute;
+  z-index: 3;
+  left: 7vw;
+  top: 50%;
+  transform: translateY(-45%);
+  width: min(620px, 47vw);
+  opacity: 1;
+  visibility: visible;
+  color: #f7f3e9;
+}
+.film-service-label {
+  font-size: 0.76rem;
+  letter-spacing: 0.14em;
+  font-weight: 600;
+  color: #d8bd8e;
+  margin-bottom: 23px;
+}
+.film-welcome h2 {
+  font-size: clamp(2.6rem, 4.1vw, 4.6rem);
+  line-height: 1.12;
+  letter-spacing: -0.045em;
+  font-weight: 500;
+  text-wrap: balance;
+}
+.film-welcome h2 span {
+  color: #dfbf89;
+}
+.film-service-copy {
+  color: #ced6df;
+  font-size: 1rem;
+  line-height: 1.8;
+  margin-top: 23px;
+  max-width: 510px;
+}
+.film-welcome-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 30px;
+}
+.film-primary-action,
+.film-secondary-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 50px;
+  border-radius: 3px;
+  padding: 13px 22px;
+  font-size: 0.88rem;
+  font-weight: 650;
+  line-height: 1.5;
+}
+.film-primary-action {
+  background: #e1c495;
+  color: #152435;
+  border: 1px solid #e1c495;
+}
+.film-primary-action:hover {
+  background: #efdab9;
+}
+.film-secondary-action {
+  color: #f5f1e7;
+  border: 1px solid #8a99a8;
+  background: #102030c9;
+}
+.film-secondary-action:hover {
+  background: #20364b;
+}
+.film-explore-story {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: transparent;
+  padding: 8px 0;
+  color: #e1c495;
+  margin-top: 23px;
+  text-align: left;
+  min-height: 48px;
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+.film-explore-story svg {
+  flex-shrink: 0;
+}
+.film-explore-story small {
+  display: block;
+  color: #b0bdc9;
+  font-size: 0.72rem;
+}
+.film-welcome a:focus-visible,
+.film-explore-story:focus-visible {
+  outline: 2px solid #f2dbb6;
+  outline-offset: 5px;
+}
+.film-welcome ~ .film-scroll-hint {
+  left: auto;
+  right: 5vw;
+  bottom: 12vh;
+  font-size: 0.78rem;
+}
+.film-loading {
+  inset: auto;
+  top: 18vh;
+  right: 6vw;
+  font-size: 0.7rem;
+  z-index: 4;
+}
+.film-vignette {
+  background:
+    linear-gradient(
+      90deg,
+      #07121ef5 0%,
+      #07121ed9 28%,
+      #07121e66 57%,
+      transparent 80%
+    ),
+    linear-gradient(0deg, #030b16e0, transparent 38%);
+}
+@media (max-width: 767px) {
+  .film-welcome {
+    left: 7vw;
+    right: 7vw;
+    top: auto;
+    bottom: 13vh;
+    transform: none;
+    width: auto;
+    max-width: none;
+  }
+  .film-service-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.08em;
+    margin-bottom: 13px;
+  }
+  .film-welcome h2 {
+    font-size: clamp(1.85rem, 7.4vw, 2.8rem);
+    line-height: 1.16;
+    max-width: 420px;
+    text-wrap: initial;
+  }
+  .film-service-copy {
+    font-size: 0.94rem;
+    line-height: 1.65;
+    margin-top: 17px;
+    max-width: 460px;
+  }
+  .film-welcome-actions {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 9px;
+    margin-top: 20px;
+  }
+  .film-primary-action,
+  .film-secondary-action {
+    min-height: 48px;
+    font-size: 0.87rem;
+    padding: 11px 13px;
+  }
+  .film-explore-story {
+    font-size: 0.78rem;
+    margin-top: 13px;
+    gap: 10px;
+  }
+  .film-explore-story small {
+    font-size: 0.66rem;
+  }
+  .film-welcome ~ .film-scroll-hint {
+    display: none;
+  }
+  .film-vignette {
+    background: linear-gradient(
+      0deg,
+      #07121e 0%,
+      #07121ef5 36%,
+      #07121e9c 62%,
+      #07121e30 85%
+    );
+  }
+  .film-loading {
+    top: 13vh;
+    right: 7vw;
+    font-size: 0.65rem;
+  }
+  .film-top {
+    top: 22px;
+  }
+}
+@media (max-width: 767px) and (max-height: 700px) {
+  .film-welcome {
+    bottom: 9vh;
+  }
+  .film-welcome h2 {
+    font-size: 1.85rem;
+  }
+  .film-service-copy {
+    font-size: 0.86rem;
+    margin-top: 12px;
+  }
+  .film-welcome-actions {
+    grid-template-columns: 1fr 1fr;
+    margin-top: 15px;
+    gap: 8px;
+  }
+  .film-primary-action,
+  .film-secondary-action {
+    font-size: 0.74rem;
+    padding-inline: 8px;
+  }
+  .film-explore-story {
+    margin-top: 8px;
+  }
+  .film-explore-story small {
+    display: none;
+  }
+  .film-service-label {
+    font-size: 0.6rem;
+  }
+}

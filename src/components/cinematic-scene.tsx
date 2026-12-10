@@ -57,7 +57,7 @@ function BrandMark({ state }: Pick<Props, "state">) {
   useFrame(() => {
     if (!beams.current) return;
     const t = state.current.time;
-    const assemble = smooth(3, 6.5, t);
+    const assemble = 1 - smooth(0.4, 2.8, t) + smooth(3, 6.5, t);
     beams.current.children.forEach((child, i) => {
       child.position.x = (1 - assemble) * (i - 1) * 2.6;
       child.position.y = (1 - assemble) * (i === 1 ? -1.8 : 1.5);
@@ -241,7 +241,7 @@ function CameraRig({ state, onReady, onFailure }: Props) {
   const position = useMemo(() => new Vector3(), []);
   const keyframes = useMemo(
     () => [
-      { t: 0, p: [0.4, 0.45, 2.1], look: [-0.45, 0.15, 0] },
+      { t: 0, p: [0.4, 1.2, 12.5], look: [-2.25, 0.15, 0] },
       { t: 2.8, p: [5.9, 1.6, 5.4], look: [0, 0.05, 0] },
       { t: 6.1, p: [-3.8, 1.2, 8.4], look: [0, 0.1, 0] },
       { t: 9.3, p: [0.4, 0.45, 10.4], look: [0, 0.1, 0] },
@@ -278,12 +278,16 @@ function CameraRig({ state, onReady, onFailure }: Props) {
       .set(...(a.p as [number, number, number]))
       .lerp(new Vector3(...(b.p as [number, number, number])), amount);
     // Portrait framing keeps the full orbital silhouette inside the viewport.
-    if (size.width < size.height && t > 2)
-      position.multiplyScalar(1 + smooth(2, 5, t) * 0.7);
+    if (size.width < size.height)
+      position.multiplyScalar(1.35 + smooth(2, 5, t) * 0.35);
     camera.position.copy(position);
     target
       .set(...(a.look as [number, number, number]))
       .lerp(new Vector3(...(b.look as [number, number, number])), amount);
+    if (size.width < size.height) {
+      target.x *= smooth(0, 3, t);
+      target.y -= (1 - smooth(0, 3, t)) * 0.9;
+    }
     camera.lookAt(target);
   });
   return null;
@@ -296,7 +300,7 @@ export default function CinematicScene(props: Props) {
       className="film-canvas"
       frameloop="demand"
       dpr={[1, compact ? 1.2 : 1.5]}
-      camera={{ position: [0.4, 0.45, 2.1], fov: 45, near: 0.1, far: 80 }}
+      camera={{ position: [0.4, 1.2, 12.5], fov: 45, near: 0.1, far: 80 }}
       gl={{ antialias: true, powerPreference: "high-performance" }}
     >
       <color attach="background" args={["#07121e"]} />

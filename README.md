@@ -42,7 +42,7 @@ The Three.js sculpture is abstract business planning: layered documents, ascendi
 
 ### Scroll-controlled cinematic and mobile layout
 
-- First home-page visit opens a full-screen Three.js introduction: a close camera pass, orbiting strategy documents, metallic rings and an assembled Prime Axis mark. Native scrolling drives it forward or backward; it does not autoplay.
+- First home-page visit opens a usable consultancy landing screen with visible service information, direct Explore Services / Book a Consultation links, and an optional scroll-controlled Three.js introduction: a close camera pass, orbiting strategy documents, metallic rings and an assembled Prime Axis mark. Native scrolling drives it forward or backward; it does not autoplay.
 - Mouse wheel, trackpad, keyboard Page Down and touch swipes control a real scroll container. A sticky stage renders the perspective-camera sequence. The ending offers “Enter the website”; “Skip intro” and Escape work throughout.
 - Dismissal is remembered for the browser tab. “Explore the 3D intro” reopens it. Storage failures do not prevent entry.
 - Desktop home content retains its scroll-linked sculpture with camera movement and explicit rotate controls.

@@ -2,6 +2,14 @@
 
 Verified on 10 December 2026. This remains a client-review demo; enquiry and payment integrations are intentionally inactive.
 
+## First-screen usability correction
+
+The opening now explains the consultancy and offers direct service/contact navigation at zero scroll, before WebGL finishes loading. The explanation has a visible CSS default and is independent of the animated captions. The initial camera shows an assembled object rather than an extreme close-up. Scroll interaction remains available with explicit directions.
+
+New regression checks cover the untouched first screen at 1920×1080, 1366×768, 390×844 and 360×640; both actions remain inside the viewport. They also verify reversing to the initial state restores the actions and clicking either action navigates without completing the intro. Desktop and both phone-size first-screen screenshots were reviewed.
+
+The expanded suite has 19 cases. Eighteen passed in the first run; an ambiguous test locator was narrowed to the named scroll region and its test was rerun successfully. No application defect was hidden by that locator change.
+
 ## Build and automated checks
 
 - Production build and generated-route TypeScript checks passed.
@@ -42,11 +50,11 @@ Mobile scene DPR is capped at 1.2. The intro uses 70 particles, lower ring tesse
 
 Production server, Chromium headless, software WebGL, no network/CPU throttling. The intro was marked seen for these **main-site** measurements; they do not measure first-visit intro loading or physical-device frame rate.
 
-| Profile | LCP | CLS | JS transferred |
-| --- | ---: | ---: | ---: |
-| Desktop 1366 × 768 | 124 ms | 0.0032 | 465 KB |
-| Mobile viewport 390 × 844 | 60 ms | 0.0341 | 465 KB |
-| Reduced motion 390 × 844 | 60 ms | 0.0012 | 221 KB |
+| Profile                   |    LCP |    CLS | JS transferred |
+| ------------------------- | -----: | -----: | -------------: |
+| Desktop 1366 × 768        | 124 ms | 0.0032 |         465 KB |
+| Mobile viewport 390 × 844 |  60 ms | 0.0341 |         465 KB |
+| Reduced motion 390 × 844  |  60 ms | 0.0012 |         221 KB |
 
 These are local lab observations, not field Core Web Vitals. Raw measurements and screenshots are under the ignored `artifacts/` directory; cinematic videos are under `artifacts/cinematic/`.
 

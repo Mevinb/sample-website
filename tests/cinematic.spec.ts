@@ -2,16 +2,14 @@ import { test, expect, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
 async function scrub(page: Page, fraction: number) {
-  await page
-    .locator(".film-scroll-container")
-    .evaluate(
-      (node, value) =>
-        node.scrollTo({
-          top: (node.scrollHeight - node.clientHeight) * value,
-          behavior: "instant",
-        }),
-      fraction,
-    );
+  await page.locator(".film-scroll-container").evaluate(
+    (node, value) =>
+      node.scrollTo({
+        top: (node.scrollHeight - node.clientHeight) * value,
+        behavior: "instant",
+      }),
+    fraction,
+  );
   await expect
     .poll(() =>
       page
@@ -43,7 +41,12 @@ test("intro is scroll driven, reversible and stationary when scrolling stops", a
       .evaluate((node) => getComputedStyle(node).transform),
   ).toBe(before);
   await expect(page.locator("canvas")).toHaveCount(1);
-  await film.getByRole("region").focus();
+  await film
+    .getByRole("region", {
+      name: "Scroll to explore the introduction",
+      exact: true,
+    })
+    .focus();
   await page.keyboard.press("PageDown");
   await expect
     .poll(() =>
@@ -213,4 +216,78 @@ test.describe("touch input", () => {
       "Give your ambition a solid foundation.",
     );
   });
+});
+
+test("a first-time visitor sees the business explanation and actions without scrolling", async ({
+  page,
+}) => {
+  for (const viewport of [
+    { width: 1920, height: 1080 },
+    { width: 1366, height: 768 },
+    { width: 390, height: 844 },
+    { width: 360, height: 640 },
+  ]) {
+    await page.setViewportSize(viewport);
+    await page.goto("/");
+    const film = page.getByRole("dialog", {
+      name: "Prime Axis introductory film",
+    });
+    await expect(film).toBeVisible();
+    await expect(
+      film.getByRole("heading", { name: /Your business ambition/ }),
+    ).toBeVisible();
+    await expect(
+      film.getByText("BUSINESS CONSULTANCY · KOCHI", { exact: true }),
+    ).toBeVisible();
+    for (const label of ["Explore Services", "Book a Consultation"]) {
+      const action = film.getByRole("link", { name: label, exact: true });
+      await expect(action).toBeVisible();
+      const box = await action.boundingBox();
+      expect(box!.y).toBeGreaterThan(0);
+      expect(box!.y + box!.height).toBeLessThanOrEqual(viewport.height);
+      expect(box!.x + box!.width).toBeLessThanOrEqual(viewport.width);
+    }
+    await expect(film.locator(".film-loading")).toHaveCount(0);
+    await page.waitForTimeout(400);
+    await expect(
+      film.getByRole("heading", { name: /Your business ambition/ }),
+    ).toBeVisible();
+    expect(
+      await film
+        .locator(".film-scroll-container")
+        .evaluate((node) => node.scrollTop),
+    ).toBe(0);
+    await scrub(page, 0.45);
+    await expect(film.locator(".film-welcome")).toBeHidden();
+    await scrub(page, 0);
+    await expect(
+      film.getByRole("link", { name: "Explore Services", exact: true }),
+    ).toBeVisible();
+  }
+});
+
+test("opening-screen actions reach services and consultation without playing the intro", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page
+    .getByRole("dialog")
+    .getByRole("link", { name: "Explore Services", exact: true })
+    .click();
+  await expect(page).toHaveURL(/\/consulting$/);
+  await expect(page.locator("h1")).toContainText("A clearer strategy.");
+  expect(await page.evaluate(() => document.body.style.overflow)).not.toBe(
+    "hidden",
+  );
+  await page.goto("/");
+  await page.getByRole("button", { name: /Explore the 3D intro/ }).click();
+  await page
+    .getByRole("dialog")
+    .getByRole("link", { name: "Book a Consultation", exact: true })
+    .click();
+  await expect(page).toHaveURL(/\/contact$/);
+  await expect(page.locator(".enquiry-form")).toBeVisible();
+  expect(await page.evaluate(() => document.body.style.overflow)).not.toBe(
+    "hidden",
+  );
 });
