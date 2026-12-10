@@ -12,6 +12,9 @@ try {
     viewport: { width: 1366, height: 768 },
     deviceScaleFactor: 1.5,
   });
+  await page.addInitScript(() =>
+    sessionStorage.setItem("prime-axis:intro-seen", "1"),
+  );
   const errors = [];
   page.on("pageerror", (error) => errors.push(error.message));
   await page.goto(baseURL);
@@ -20,7 +23,7 @@ try {
   await page.screenshot({ path: "artifacts/home-desktop.png" });
   const style = await page.addStyleTag({
     content:
-      "body,.scene-sticky{background:transparent!important}.scene-orbit,.scene-label,.scene-topline,.scene-bottomline,.skip-story{visibility:hidden!important}",
+      "body,.scene-sticky{background:transparent!important}.scene-orbit,.scene-label,.scene-topline,.scene-bottomline,.skip-story,.scene-view-controls{visibility:hidden!important}",
   });
   const sculpture = await page
     .locator("canvas")
@@ -49,7 +52,7 @@ try {
   await page.goto(baseURL);
   await page.locator(".scene-poster.is-hidden").waitFor();
   await page.screenshot({ path: "artifacts/home-mobile.png" });
-  await page.locator("#chapter-1").scrollIntoViewIfNeeded();
+  await page.getByRole("tab", { name: /Plan/ }).click();
   await page.waitForTimeout(900);
   await page.screenshot({ path: "artifacts/story-mobile.png" });
   for (const route of ["consulting", "academy", "about", "contact"]) {

@@ -13,6 +13,7 @@ try {
     const context = await browser.newContext({ viewport, reducedMotion });
     const page = await context.newPage();
     await page.addInitScript(() => {
+      sessionStorage.setItem("prime-axis:intro-seen", "1");
       window.__metrics = { lcp: 0, cls: 0, longTaskMs: 0 };
       new PerformanceObserver((list) => {
         for (const item of list.getEntries())

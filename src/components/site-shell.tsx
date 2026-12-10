@@ -57,45 +57,63 @@ export function Header() {
     };
   }, [open]);
   return (
-    <header className="site-header">
-      <div className="header-inner container">
-        <Wordmark />
-        <button
-          ref={toggle}
-          className="menu-toggle icon-button"
-          aria-label={open ? "Close navigation" : "Open navigation"}
-          aria-expanded={open}
-          aria-controls="main-navigation"
-          onClick={() => setOpen(!open)}
-        >
-          {open ? <XIcon size={24} /> : <ListIcon size={24} />}
-        </button>
-        <nav
-          ref={nav}
-          id="main-navigation"
-          aria-label="Main navigation"
-          className={open ? "main-nav is-open" : "main-nav"}
-        >
-          {navigation.map(([href, label]) => (
+    <>
+      {" "}
+      <header className="site-header">
+        <div className="header-inner container">
+          <Wordmark />
+          <button
+            ref={toggle}
+            className="menu-toggle icon-button"
+            aria-label={open ? "Close navigation" : "Open navigation"}
+            aria-expanded={open}
+            aria-controls="main-navigation"
+            onClick={() => setOpen(!open)}
+          >
+            {open ? <XIcon size={24} /> : <ListIcon size={24} />}
+          </button>
+          <nav
+            ref={nav}
+            id="main-navigation"
+            aria-label="Main navigation"
+            className={open ? "main-nav is-open" : "main-nav"}
+          >
+            {navigation.map(([href, label]) => (
+              <Link
+                key={href}
+                href={href}
+                aria-current={path === href ? "page" : undefined}
+                onClick={() => setOpen(false)}
+              >
+                {label}
+              </Link>
+            ))}
             <Link
-              key={href}
-              href={href}
-              aria-current={path === href ? "page" : undefined}
+              className="button button-primary nav-cta"
+              href="/contact"
               onClick={() => setOpen(false)}
             >
-              {label}
+              Book a Consultation
             </Link>
-          ))}
+          </nav>
+        </div>
+      </header>
+      {path !== "/contact" && (
+        <div className="mobile-quick-action">
+          <span>
+            {path === "/academy"
+              ? "Your next chapter starts here."
+              : "Let’s discuss your next move."}
+          </span>
           <Link
-            className="button button-primary nav-cta"
-            href="/contact"
-            onClick={() => setOpen(false)}
+            href={path === "/academy" ? "/contact?type=academy" : "/contact"}
+            className="button button-primary"
           >
-            Book a Consultation
+            {path === "/academy" ? "Enquire Now" : "Book a Consultation"}
           </Link>
-        </nav>
-      </div>
-    </header>
+        </div>
+      )}
+    </>
   );
 }
 

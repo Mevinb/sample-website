@@ -1,54 +1,59 @@
-# Verification — Prime Axis Solutions
+# Verification — scroll cinematic and mobile revision
 
-Verified on 10 December 2026. This is a local client-review demo, not a production launch.
+Verified on 10 December 2026. This remains a client-review demo; enquiry and payment integrations are intentionally inactive.
 
-## Completed checks
+## Build and automated checks
 
-- `pnpm install --frozen-lockfile`: passed.
-- `pnpm typecheck`: passed; production builds also ran TypeScript successfully.
-- `pnpm build`: passed. Home, Consulting, Academy, About and Contact are statically generated.
-- `pnpm test:e2e`: **11 passed**, final run 18.9 seconds.
-- `pnpm capture`: completed with **zero JavaScript page errors** across captured routes.
-- Desktop/mobile screenshots and the model's static fallback were inspected. Food-processing images and factory visuals are absent.
+- Production build and generated-route TypeScript checks passed.
+- Playwright Chromium: **17 tests passed**, final functional run 50.1 seconds.
+- Desktop and portrait screenshot/recording scripts completed with **zero JavaScript page errors**.
+- Both cinematic and main-site screenshots were visually inspected. The mobile model/brand separation and fixed-toolbar backgrounds were refined after inspection.
 
-## Browser coverage
+## Cinematic behaviour checked
 
-The automated Chromium suite verifies:
+- Native scroll advances and reverses the camera, geometry and caption timeline.
+- Progress remains stationary when scrolling stops; the intro does not autoplay.
+- Keyboard Page Down advances the introduction.
+- A simulated finger swipe advances it in a touch-enabled mobile context.
+- The final reveal offers entry to the website; Skip and Escape release it immediately.
+- Replay, focus restoration, one-tab dismissal memory, disabled storage, reduced motion, missing WebGL and actual WebGL context loss are covered.
+- Only one canvas is mounted while the introduction is open.
+- No serious/critical axe accessibility violations in the intro.
 
-1. All five routes, local links, loaded images and noindex metadata.
-2. Service-to-contact preselection, invalid input and whitespace validation.
-3. Valid enquiry preview, no submission requests, no application local/session storage, and cleared fields after reload.
-4. Separate ₹25,000 programme and ₹99 webinar previews; correct enquiry category; dialog Escape and focus restoration.
-5. Manual carousel navigation and keyboard-operated curriculum accordions.
-6. No horizontal overflow at 360, 390, 768, 1366 and 1920px; mobile navigation, dismissal and route selection.
-7. A loaded static image with reduced motion and no canvas.
-8. WebGL rendering, forward scrolling, pause/resume, repeated navigation and real `WEBGL_lose_context` fallback.
-9. Missing-WebGL fallback with working navigation.
-10. No serious or critical axe violations against WCAG 2 A/AA and 2.1 AA rules across the five routes.
-11. Pausing the mobile scene preserves document height and scroll position.
+## Main-site behaviour checked
 
-The visual pass additionally covered all four scene stages, the mobile story layout, interior page layouts and the reduced-motion hero. The gold text contrast and a mobile pause layout shift found during testing were corrected.
+- All five routes, local links, images and noindex metadata.
+- Service preselection, whitespace/invalid-field validation and local-only enquiry previews.
+- No submission request or stored enquiry information. Session storage contains only the intro-dismissed flag.
+- Separate ₹25,000 programme / ₹99 webinar flows and modal focus restoration.
+- Carousel and keyboard accordions.
+- No horizontal overflow at 360, 390, 768, 1366 and 1920px; mobile navigation works.
+- The mobile main page uses a compact, non-pinned 3D view and a keyboard/touch-accessible stage selector.
+- Reduced-motion and WebGL fallback behaviour, desktop scroll stages and manual model rotation.
+- No serious/critical axe accessibility violations across the five routes.
 
-## Local performance observations
+## Mobile implementation
 
-Production server on localhost, Chromium headless with software WebGL, no network or CPU throttling. These figures are lab observations, not field Core Web Vitals or physical-device performance guarantees.
+The mobile page no longer repeats four full-height pinned story sections. It uses four stage buttons below a compact model. Text, service detail, form labels, inputs, choice controls and footer links use larger mobile sizing. An enquiry CTA stays within reach except on the contact form page.
 
-| Profile | LCP | CLS | JS transferred | 3D renderer |
-| --- | ---: | ---: | ---: | --- |
-| Desktop 1366 × 768 | 96 ms | 0.0012 | 457 KB | Loaded |
-| Mobile viewport 390 × 844 | 56 ms | 0.0037 | 454 KB | Loaded |
-| Reduced motion 390 × 844 | 48 ms | 0 | 213 KB | Not loaded |
+Mobile scene DPR is capped at 1.2. The intro uses 70 particles, lower ring tessellation and a 64px environment map; the home scene uses 512px shadow maps. Rendering happens on demand during interaction rather than in a continuous idle loop. Reduced motion avoids loading the renderer.
 
-Initial long-task time over the 50ms threshold was 192ms desktop, 115ms mobile emulation, and 0ms with reduced motion. The canvas uses on-demand rendering; physical mobile frame rate is not measured. Raw measurements are in `artifacts/performance.json` and can be regenerated with `pnpm review:performance`.
+## Local lab observations
 
-## Boundaries
+Production server, Chromium headless, software WebGL, no network/CPU throttling. The intro was marked seen for these **main-site** measurements; they do not measure first-visit intro loading or physical-device frame rate.
 
-- Physical phones, Safari and Firefox were not tested. The in-app browser connector was unavailable; verification used installed Playwright Chromium.
-- Form submission, Google Forms, exact office Maps, WhatsApp, payment processing, email delivery and live registrations are intentionally not integrated.
-- No public deployment, domain changes or remote Git publication was performed.
-- Phone, full office address/map pin, founder photograph, event dates and final policy content remain explicitly pending.
-- The programme/EMI/referral descriptions follow the supplied brief and still need the client's final production confirmation.
+| Profile | LCP | CLS | JS transferred |
+| --- | ---: | ---: | ---: |
+| Desktop 1366 × 768 | 124 ms | 0.0032 | 465 KB |
+| Mobile viewport 390 × 844 | 60 ms | 0.0341 | 465 KB |
+| Reduced motion 390 × 844 | 60 ms | 0.0012 | 221 KB |
 
-## Handoff
+These are local lab observations, not field Core Web Vitals. Raw measurements and screenshots are under the ignored `artifacts/` directory; cinematic videos are under `artifacts/cinematic/`.
 
-Start locally with `pnpm dev`, then visit http://localhost:3000. Setup, content locations and production prerequisites are documented in `README.md`. Representative screenshots are under `artifacts/`.
+## Verification limits and publication
+
+Physical Android/iPhone hardware, Safari and Firefox remain untested. The touch test uses Chromium mobile emulation and CDP touch input, not a real handset.
+
+Phone, office pin, founder photograph, event dates, policies and live integrations remain pending client details. No hosting deployment or domain change was performed.
+
+The existing website was pushed first as `a3f25af`. The cinematic/mobile changes are a subsequent Git checkpoint. Client PDFs, screenshots, videos, dependency/build folders and local reports are excluded from Git. Website images were visually reviewed and outgoing source scanned for credentials and private local paths before publication.

@@ -6,10 +6,11 @@
     "dev": "next dev --hostname 0.0.0.0",
     "build": "next build",
     "start": "next start --hostname 0.0.0.0",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "next typegen && tsc --noEmit",
     "test:e2e": "playwright test",
     "capture": "node scripts/capture.mjs",
-    "review:performance": "node scripts/performance.mjs"
+    "review:performance": "node scripts/performance.mjs",
+    "capture:film": "node scripts/capture-film.mjs"
   },
   "dependencies": {
     "@fontsource-variable/manrope": "^5.2.8",

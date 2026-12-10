@@ -12,10 +12,16 @@ import {
 } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ArrowDownIcon, CubeIcon } from "@phosphor-icons/react";
+import {
+  ArrowDownIcon,
+  CubeIcon,
+  ArrowClockwiseIcon,
+  ArrowCounterClockwiseIcon,
+} from "@phosphor-icons/react";
 import { chapters } from "@/lib/content";
 import { ButtonLink } from "./ui";
 import type { SceneState } from "./enterprise-scene";
+import { IntroCinematic } from "./intro-cinematic";
 
 const EnterpriseScene = dynamic(() => import("./enterprise-scene"), {
   ssr: false,
@@ -38,11 +44,35 @@ class SceneBoundary extends Component<
 
 export function EnterpriseStory() {
   const root = useRef<HTMLDivElement>(null);
-  const state = useRef<SceneState>({ phase: 3, pointerX: 0, pointerY: 0 });
+  const state = useRef<SceneState>({
+    phase: 3,
+    pointerX: 0,
+    pointerY: 0,
+    orbit: 0,
+  });
   const [enabled, setEnabled] = useState(false);
   const [ready, setReady] = useState(false);
   const [active, setActive] = useState(-1);
   const [paused, setPaused] = useState(false);
+  const [introPlaying, setIntroPlaying] = useState(false);
+  const [compact, setCompact] = useState(false);
+  const [mobileStage, setMobileStage] = useState(3);
+  useEffect(() => {
+    const media = matchMedia("(max-width: 767px)");
+    const update = () => setCompact(media.matches);
+    update();
+    media.addEventListener("change", update);
+    return () => media.removeEventListener("change", update);
+  }, []);
+  useEffect(() => {
+    const onFilm = (event: Event) => {
+      const playing = Boolean((event as CustomEvent<boolean>).detail);
+      setIntroPlaying(playing);
+      if (playing) setReady(false);
+    };
+    window.addEventListener("prime-axis:intro", onFilm);
+    return () => window.removeEventListener("prime-axis:intro", onFilm);
+  }, []);
   const fail = useCallback(() => {
     setEnabled(false);
     setReady(false);
@@ -63,7 +93,25 @@ export function EnterpriseStory() {
   }, []);
 
   useEffect(() => {
-    if (!enabled || !ready || paused || !root.current) return;
+    if (
+      !enabled ||
+      !ready ||
+      (!compact && paused) ||
+      introPlaying ||
+      !root.current
+    )
+      return;
+    if (compact) {
+      const tween = gsap.to(state.current, {
+        phase: mobileStage,
+        duration: 0.65,
+        ease: "power2.inOut",
+        onUpdate: () => window.dispatchEvent(new Event("prime-axis:render")),
+      });
+      return () => {
+        tween.kill();
+      };
+    }
     gsap.registerPlugin(ScrollTrigger);
     const context = gsap.context(() => {
       const timeline = gsap.timeline({
@@ -94,7 +142,7 @@ export function EnterpriseStory() {
       );
     }, root);
     return () => context.revert();
-  }, [enabled, ready, paused]);
+  }, [enabled, ready, paused, introPlaying, compact, mobileStage]);
 
   return (
     <div className={`story-wrap ${!enabled ? "static-story" : ""}`} ref={root}>
@@ -120,6 +168,7 @@ export function EnterpriseStory() {
                 Business Academy
               </ButtonLink>
             </div>
+            <IntroCinematic />
             <a className="scroll-cue" href="#chapter-0">
               <span>
                 <ArrowDownIcon size={17} />
@@ -178,7 +227,7 @@ export function EnterpriseStory() {
                 priority
               />
             </div>
-            {enabled && (
+            {enabled && !introPlaying && (
               <div className="canvas-layer" aria-hidden="true">
                 <SceneBoundary onFailure={fail}>
                   <EnterpriseScene
@@ -193,13 +242,39 @@ export function EnterpriseStory() {
             <span className="scene-label label-capital">Capital</span>
             <span className="scene-label label-growth">Growth</span>
           </div>
+          {enabled && !introPlaying && (
+            <div
+              className="scene-view-controls"
+              aria-label="3D viewing controls"
+            >
+              <button
+                aria-label="Rotate model left"
+                onClick={() => {
+                  state.current.orbit -= Math.PI / 5;
+                  window.dispatchEvent(new Event("prime-axis:render"));
+                }}
+              >
+                <ArrowCounterClockwiseIcon size={17} />
+              </button>
+              <span>EXPLORE IN 3D</span>
+              <button
+                aria-label="Rotate model right"
+                onClick={() => {
+                  state.current.orbit += Math.PI / 5;
+                  window.dispatchEvent(new Event("prime-axis:render"));
+                }}
+              >
+                <ArrowClockwiseIcon size={17} />
+              </button>
+            </div>
+          )}
           <div className="scene-bottomline">
             <span>
               {active < 0
                 ? "CLARITY AT EVERY STAGE"
                 : chapters[active].detail.toUpperCase()}
             </span>
-            {enabled && (
+            {enabled && !compact && (
               <button
                 className="text-button"
                 onClick={() => setPaused(!paused)}
@@ -212,6 +287,55 @@ export function EnterpriseStory() {
             Skip animation
           </a>
         </div>
+        <section className="mobile-journey" aria-label="How we work">
+          <div
+            className="journey-tabs"
+            role="tablist"
+            aria-label="Business journey stages"
+          >
+            {["Idea", "Plan", "Capital", "Growth"].map((label, index) => (
+              <button
+                key={label}
+                id={`journey-tab-${index}`}
+                role="tab"
+                aria-selected={mobileStage === index}
+                aria-controls="journey-panel"
+                tabIndex={mobileStage === index ? 0 : -1}
+                onClick={() => setMobileStage(index)}
+                onKeyDown={(event) => {
+                  if (
+                    ["ArrowLeft", "ArrowRight", "Home", "End"].includes(
+                      event.key,
+                    )
+                  ) {
+                    event.preventDefault();
+                    const next =
+                      event.key === "Home"
+                        ? 0
+                        : event.key === "End"
+                          ? 3
+                          : (index + (event.key === "ArrowRight" ? 1 : 3)) % 4;
+                    setMobileStage(next);
+                    document.getElementById(`journey-tab-${next}`)?.focus();
+                  }
+                }}
+              >
+                <span>0{index + 1}</span>
+                {label}
+              </button>
+            ))}
+          </div>
+          <div
+            id="journey-panel"
+            className="journey-panel"
+            role="tabpanel"
+            aria-labelledby={`journey-tab-${mobileStage}`}
+            tabIndex={0}
+          >
+            <h2>{chapters[mobileStage].title}</h2>
+            <p>{chapters[mobileStage].text}</p>
+          </div>
+        </section>
       </div>
     </div>
   );

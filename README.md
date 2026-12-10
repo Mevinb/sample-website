@@ -28,7 +28,7 @@ pnpm start
 
 `/contact?type=consulting&service=dpr` preselects the relevant service. Valid categories are `consulting`, `academy`, `webinar`. Valid service IDs are in `src/lib/content.ts`; invalid values fall back to consulting / no selected service.
 
-Forms validate locally and display a clearly labelled preview. They do not call an API, send email, save data or process payments. Before JavaScript starts, the form fieldset is disabled. Entered values are transient React/DOM state only. The supplied email links open the visitor's mail application deliberately.
+Forms validate locally and display a clearly labelled preview. They do not call an API, send email, save enquiry data or process payments. Before JavaScript starts, the form fieldset is disabled. Entered values are transient React/DOM state only. The intro stores one non-personal session flag (`prime-axis:intro-seen`) to remember dismissal. The supplied email links open the visitor's mail application deliberately.
 
 All routes are marked **noindex, nofollow** for client review. Public deployment is not part of this delivery.
 
@@ -40,13 +40,17 @@ The supplied PDF is the content source. The user's later decisions take preceden
 
 The Three.js sculpture is abstract business planning: layered documents, ascending columns and an axis ring. There are no factories or production lines. The planning photograph is AI-generated illustrative imagery, not the firm's office or a client facility. The monogram is a proposed identity; the founder portrait remains explicitly pending.
 
-### Animation and fallback
+### Scroll-controlled cinematic and mobile layout
 
-- A single home-page canvas and GSAP timeline link the idea, blueprint, capital and enterprise chapters.
-- Native page scrolling is preserved. Desktop uses a sticky scene; mobile has a compact sticky scene with no pointer requirement.
-- Rendering is on demand; geometry updates request frames only during scroll transitions and pointer response. DPR is capped at 1.5.
-- Pause/resume and skip controls are available. Reduced motion, missing WebGL and context loss reveal a static render of the same model.
-- The `public/images/scene-poster.webp` fallback is captured from the actual Three.js scene. Recreate after geometry/camera changes with `pnpm capture` while the server is running.
+- First home-page visit opens a full-screen Three.js introduction: a close camera pass, orbiting strategy documents, metallic rings and an assembled Prime Axis mark. Native scrolling drives it forward or backward; it does not autoplay.
+- Mouse wheel, trackpad, keyboard Page Down and touch swipes control a real scroll container. A sticky stage renders the perspective-camera sequence. The ending offers “Enter the website”; “Skip intro” and Escape work throughout.
+- Dismissal is remembered for the browser tab. “Explore the 3D intro” reopens it. Storage failures do not prevent entry.
+- Desktop home content retains its scroll-linked sculpture with camera movement and explicit rotate controls.
+- Mobile home content uses a compact model with four tappable stages, not a long pinned story. The stage buttons support keyboard arrows, Home and End.
+- Mobile typography, service accordions, forms, footers and touch targets have dedicated layouts. A fixed enquiry CTA is shown except on the contact page.
+- Mobile rendering caps DPR at 1.2, uses a 64px intro environment, fewer particles/ring segments, and 512px home-scene shadows. Only one canvas is mounted while the intro is open. Both scenes render on demand.
+- Reduced motion and unavailable WebGL bypass the intro; context loss releases the dialog. The main site retains its static sculpture fallback. No sound or external video download is required.
+- `public/images/scene-poster.webp` is captured from the actual home scene. Regenerate it with `pnpm capture` when geometry changes.
 
 ## Checks
 
@@ -57,7 +61,7 @@ pnpm exec playwright install chromium --only-shell
 pnpm test:e2e
 ```
 
-The Playwright suite runs against a production server, starting it when no server is already available. It covers routes, links, image loading, responsive widths, mobile navigation, service preselection, validation, local-only submission, registration prices, modal focus, carousel/accordion keyboard interaction, reduced motion, WebGL loss and axe accessibility checks.
+The Playwright suite runs against a production server, starting it when no server is already available. It covers routes, links, image loading, responsive widths, mobile navigation, service preselection, validation, local-only submission, registration prices, modal focus, carousel/accordion keyboard interaction, reduced motion, WebGL loss and axe accessibility checks. The cinematic suite additionally verifies bidirectional scrubbing, stationary frames without scrolling, keyboard/touch input, skip/replay, context loss, storage failure and portrait layout.
 
 `pnpm capture` saves representative screenshots under `artifacts/` and the sculpture fallback. Use `pnpm review:performance` for local laboratory navigation/layout metrics. See `VERIFICATION.md` for the actual verified results and limits.
 
@@ -74,3 +78,9 @@ The following remain intentionally unconfigured because they were absent from th
 7. Real-device mobile and Safari testing before a public launch.
 
 No credentials, payment integration, analytics or backend data storage are included.
+
+## Review the cinematic
+
+Run `node scripts/capture-film.mjs` with the local server running to record desktop/mobile scroll-through videos and screenshots under `artifacts/cinematic/`. Review scripts and Playwright accept `PREVIEW_URL` for an existing server on another port.
+
+The baseline website was pushed to `Mevinb/sample-website` before the cinematic work. Client PDFs and local screenshots/test recordings remain excluded from Git.

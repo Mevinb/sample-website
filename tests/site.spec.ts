@@ -1,6 +1,12 @@
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
+test.beforeEach(async ({ page }) => {
+  await page.addInitScript(() =>
+    sessionStorage.setItem("prime-axis:intro-seen", "1"),
+  );
+});
+
 const routes = ["/", "/consulting", "/academy", "/about", "/contact"];
 
 test("all routes render, remain noindex and have no broken local links", async ({
@@ -108,7 +114,7 @@ test("valid enquiry remains local and does not persist personal data", async ({
       local: localStorage.length,
       session: sessionStorage.length,
     })),
-  ).toEqual({ local: 0, session: 0 });
+  ).toEqual({ local: 0, session: 1 });
   await page.reload();
   await expect(page.locator('input[name="name"]')).toHaveValue("");
   await expect(page.locator('input[name="email"]')).toHaveValue("");
@@ -293,25 +299,28 @@ test("accessibility audit finds no serious or critical violations", async ({
   }
 });
 
-test("pausing the mobile scene preserves layout and scroll position", async ({
+test("mobile has a compact tap-driven journey and visible touch controls", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
   await expect(page.locator(".scene-poster")).toHaveClass(/is-hidden/);
-  await page.locator("#chapter-1").scrollIntoViewIfNeeded();
-  await page.waitForTimeout(750);
-  const before = await page.evaluate(() => ({
-    height: document.documentElement.scrollHeight,
-    y: scrollY,
-  }));
-  await page.getByRole("button", { name: "Pause motion" }).click();
-  const after = await page.evaluate(() => ({
-    height: document.documentElement.scrollHeight,
-    y: scrollY,
-  }));
-  expect(after.height).toBe(before.height);
-  expect(Math.abs(after.y - before.y)).toBeLessThan(2);
-  await page.getByRole("button", { name: "Resume motion" }).click();
+  await expect(page.locator("#chapter-1")).toBeHidden();
+  expect(
+    await page
+      .locator(".scene-sticky")
+      .evaluate((node) => getComputedStyle(node).position),
+  ).toBe("relative");
+  await page.getByRole("tab", { name: /Plan/ }).click();
+  await expect(page.getByRole("tabpanel")).toContainText(
+    "Give your ambition a solid foundation.",
+  );
+  await page.keyboard.press("ArrowRight");
+  await expect(page.getByRole("tab", { name: /Capital/ })).toBeFocused();
+  await expect(page.getByRole("tabpanel")).toContainText(
+    "Connect a strong plan",
+  );
+  await page.getByRole("button", { name: "Rotate model right" }).click();
   await expect(page.locator("canvas")).toBeVisible();
+  await expect(page.locator(".mobile-quick-action")).toBeVisible();
 });
