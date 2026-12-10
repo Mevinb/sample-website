@@ -7,10 +7,9 @@ import {
 } from "@/components/academy-interactions";
 import {
   CheckIcon,
-  GraduationCapIcon,
-  ChalkboardTeacherIcon,
-  FilesIcon,
   ChatsCircleIcon,
+  FilesIcon,
+  ChalkboardTeacherIcon,
 } from "@phosphor-icons/react/dist/ssr";
 
 export const metadata: Metadata = {
@@ -22,121 +21,125 @@ export const metadata: Metadata = {
 export default function Academy() {
   return (
     <div className="interior-page academy-page">
-      <div className="academy-hero">
-        <div className="container academy-opening">
-          <div>
-            <PageIntro
-              eyebrow="PRIME AXIS BUSINESS ACADEMY"
-              title={
-                <>
-                  Don’t just start a business.
-                  <br />
-                  <span className="accent-text">Learn to build one.</span>
-                </>
-              }
-            >
-              Practical knowledge for real business decisions. A structured
-              programme for founders ready to turn ambition into action.
-            </PageIntro>
-            <div className="hero-actions">
-              <RegistrationButton />
-              <a className="underlined-link" href="#curriculum">
-                Explore the curriculum
-              </a>
+      <div className="container academy-opening">
+        <div>
+          <PageIntro
+            eyebrow="Prime Axis Business Academy"
+            title={
+              <>
+                Learn to run
+                <br />a real business.
+              </>
+            }
+          >
+            The decisions, numbers and systems that make a business work. A
+            practical programme for new founders and existing owners.
+          </PageIntro>
+          <div className="academy-opening-actions">
+            <RegistrationButton />
+            <a className="underlined-link" href="#curriculum">
+              See the curriculum
+            </a>
+          </div>
+        </div>
+        <aside className="programme-overview">
+          <div className="programme-overview-top">
+            <span className="small-label">The business programme</span>
+            <span className="programme-status">Live & interactive</span>
+          </div>
+          <div className="programme-overview-number">
+            30
+            <span>
+              sessions to build
+              <br />
+              your business knowledge.
+            </span>
+          </div>
+          <div className="programme-overview-bottom">
+            <div>
+              <strong>6 modules</strong>
+              <span>The complete business lifecycle</span>
+            </div>
+            <div>
+              <strong>{currency(offers.programme)}</strong>
+              <span>Complete programme fee</span>
             </div>
           </div>
-          <CurriculumCarousel />
-        </div>
-        <div className="container academy-facts">
+        </aside>
+      </div>
+      <div className="academy-support-strip">
+        <div className="container">
           <span>
-            <strong>30</strong> live interactive sessions
+            <ChalkboardTeacherIcon size={22} /> Live teaching
           </span>
           <span>
-            <strong>6</strong> connected modules
+            <ChatsCircleIcon size={22} /> Dedicated Q&A
           </span>
           <span>
-            <strong>Real-world</strong> frameworks & business tools
+            <FilesIcon size={22} /> Templates & checklists
           </span>
         </div>
       </div>
-      <section className="section container academy-intro-grid">
+      <section className="container academy-highlights">
         <div>
-          <p className="small-label">LEARNING WITH A DIRECTION</p>
+          <span className="small-label">Who it is for</span>
           <h2>
-            Build your understanding.
+            Your next stage
             <br />
-            Then build your business.
+            starts with understanding.
           </h2>
           <p>
-            Starting and running a business brings decisions that textbooks
-            rarely prepare you for. Prime Axis brings real operating experience
-            into the classroom.
+            Build the skills to evaluate an opportunity, organise the finances
+            and manage everyday operations.
           </p>
-          <p>
-            Learn the practical mechanics of compliance, capital, staffing, cost
-            control and market access through live sessions and focused Q&A.
-          </p>
+          <ul className="academy-audience">
+            {[
+              [
+                "Aspiring entrepreneurs",
+                "Prepare to launch with a considered business plan.",
+              ],
+              [
+                "Business owners",
+                "Reduce financial leaks and organise growing operations.",
+              ],
+              [
+                "Family business leaders",
+                "Bring modern management systems to the next chapter.",
+              ],
+            ].map(([title, text]) => (
+              <li key={title}>
+                <CheckIcon size={18} />
+                <div>
+                  <h3>{title}</h3>
+                  <p>{text}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
         </div>
-        <div className="audience-list">
-          <h3>Wherever your journey begins.</h3>
-          <div>
-            <CheckIcon size={19} />
-            <p>
-              <strong>Aspiring entrepreneurs</strong>Prepare to launch with a
-              considered plan.
-            </p>
-          </div>
-          <div>
-            <CheckIcon size={19} />
-            <p>
-              <strong>Small & medium business owners</strong>Systematise
-              operations and prepare to scale.
-            </p>
-          </div>
-          <div>
-            <CheckIcon size={19} />
-            <p>
-              <strong>Family business leaders</strong>Bring a fresh perspective
-              to the next chapter.
-            </p>
-          </div>
-        </div>
+        <CurriculumCarousel />
       </section>
       <section className="curriculum-section" id="curriculum">
         <div className="container curriculum-layout">
           <div>
-            <p className="eyebrow">THE CURRICULUM</p>
+            <span className="small-label">The curriculum</span>
             <h2>
-              From the foundations
+              From the first idea
               <br />
               to the next market.
             </h2>
             <p>
-              Six connected modules across 30 sessions. Each gives you practical
-              ways to make better business decisions.
+              Six connected modules across 30 live sessions. Practical knowledge
+              you can apply to your own venture.
             </p>
-            <div className="curriculum-benefits">
-              <span>
-                <ChalkboardTeacherIcon size={22} />
-                Live learning
-              </span>
-              <span>
-                <ChatsCircleIcon size={22} />
-                Dedicated Q&A
-              </span>
-              <span>
-                <FilesIcon size={22} />
-                Practical formats
-              </span>
-            </div>
           </div>
           <div>
-            {curriculum.map((module, i) => (
+            {curriculum.map((module, index) => (
               <Accordion
                 key={module.title}
                 title={module.title}
-                number={`0${i + 1}`}
-                open={i === 0}
+                number={`0${index + 1}`}
+                open={index === 0}
               >
                 <h3>{module.outcome}</h3>
                 <p>{module.text}</p>
@@ -145,23 +148,23 @@ export default function Academy() {
           </div>
         </div>
       </section>
-      <section className="section container programme-pricing">
+      <section className="container programme-pricing">
         <div className="investment">
-          <GraduationCapIcon size={34} weight="light" />
-          <p className="small-label">THE COMPLETE PROGRAMME</p>
+          <span className="small-label">The complete programme</span>
           <h2>
-            Invest in a<br />
-            clearer perspective.
+            Make the next decision
+            <br />
+            with more confidence.
           </h2>
           <div className="programme-price">
             {currency(offers.programme)}
-            <span>Complete 30-session programme</span>
+            <span>30 live sessions · Six practical modules</span>
           </div>
           <ul className="deliverables">
             {[
               "Live interactive sessions and dedicated Q&A",
               "Actionable templates and practical checklists",
-              "Six modules covering the business lifecycle",
+              "Business formation, finance, operations and growth",
             ].map((item) => (
               <li key={item}>
                 <CheckIcon size={18} />
@@ -177,14 +180,15 @@ export default function Academy() {
           </p>
         </div>
         <aside className="webinar-card">
-          <div className="webinar-label">BEGIN WITH AN INTRODUCTION</div>
+          <span className="small-label">Start with an introduction</span>
           <h2>
-            A first step.
-            <br />A fresh direction.
+            Meet the programme.
+            <br />
+            Explore the approach.
           </h2>
           <p>
-            Explore the programme and our approach to practical entrepreneurship
-            in the introductory webinar.
+            Join the introductory entrepreneurship webinar before taking the
+            next step.
           </p>
           <div className="webinar-price">
             {currency(offers.webinar)}
@@ -201,10 +205,14 @@ export default function Academy() {
           </p>
         </aside>
       </section>
-      <section className="section container faq-section">
+      <section className="container faq-section">
         <div>
-          <p className="small-label">BEFORE YOU BEGIN</p>
-          <h2>A little more clarity.</h2>
+          <span className="small-label">Before you join</span>
+          <h2>
+            Questions,
+            <br />
+            answered.
+          </h2>
         </div>
         <div>
           {faqs.map(([question, answer]) => (

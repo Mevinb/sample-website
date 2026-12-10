@@ -52,7 +52,6 @@ export function Header() {
   }, [open]);
   return (
     <>
-      {" "}
       <header className="site-header">
         <div className="header-inner container">
           <Wordmark />
@@ -92,21 +91,6 @@ export function Header() {
           </nav>
         </div>
       </header>
-      {path !== "/contact" && (
-        <div className="mobile-quick-action">
-          <span>
-            {path === "/academy"
-              ? "Your next chapter starts here."
-              : "Let’s discuss your next move."}
-          </span>
-          <Link
-            href={path === "/academy" ? "/contact?type=academy" : "/contact"}
-            className="button button-primary"
-          >
-            {path === "/academy" ? "Enquire Now" : "Book a Consultation"}
-          </Link>
-        </div>
-      )}
     </>
   );
 }

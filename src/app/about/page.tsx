@@ -1,71 +1,119 @@
 import type { Metadata } from "next";
 import { PageIntro, ClosingCTA } from "@/components/ui";
-import { BrandMark } from "@/components/brand-logo";
-import {
-  CompassIcon,
-  ChartLineUpIcon,
-  HandshakeIcon,
-} from "@phosphor-icons/react/dist/ssr";
+import { CheckIcon } from "@phosphor-icons/react/dist/ssr";
 
 export const metadata: Metadata = {
   title: "About Us",
   description:
-    "Meet Prime Axis Solutions, a business management consultancy and entrepreneurship academy led by Eldhose George in Edappally, Kochi.",
+    "Prime Axis Solutions is a business consultancy and entrepreneurship academy led by Eldhose George in Edappally, Kochi.",
 };
 
 export default function About() {
   return (
     <div className="interior-page about-page">
-      <PageIntro
-        eyebrow="ABOUT PRIME AXIS"
-        title={
-          <>
-            Practical insight.
+      <div className="container about-opening">
+        <PageIntro
+          eyebrow="About Prime Axis Solutions"
+          title={
+            <>
+              Business knowledge.
+              <br />
+              Put to work.
+            </>
+          }
+        >
+          We help founders connect an ambitious business idea with the research,
+          capital planning and operational discipline needed to make it work.
+        </PageIntro>
+        <aside className="about-fact-sheet">
+          <span className="small-label">Our base</span>
+          <strong>
+            Edappally,
             <br />
-            <span className="accent-text">A broader perspective.</span>
-          </>
-        }
-      >
-        A business consultancy and entrepreneurship academy in Kochi, built
-        around one purpose: bringing clarity and direction to your next move.
-      </PageIntro>
-      <section className="container about-story">
-        <div className="about-brand-panel">
-          <div className="about-brand-ring" aria-hidden="true" />
-          <BrandMark className="about-compass" />
+            Kochi.
+          </strong>
           <p>
-            A sense of direction.
-            <br />
-            <strong>A commitment to progress.</strong>
+            Business advisory and entrepreneurship education for businesses in
+            Kerala and beyond.
           </p>
-          <span>EDAPPALLY · KOCHI · KERALA</span>
+        </aside>
+      </div>
+      <section className="container about-story">
+        <div>
+          <span className="small-label">Why we exist</span>
+          <h2>
+            Closing the gap
+            <br />
+            between a plan
+            <br />
+            and a working business.
+          </h2>
         </div>
         <div>
-          <p className="small-label">THE THINKING BEHIND PRIME AXIS</p>
-          <h2>
-            From an ambitious idea
-            <br />
-            to an organised enterprise.
-          </h2>
-          <p>
-            Promising businesses need more than a good idea. They need
-            structured capital access, reliable market intelligence and systems
-            that work day after day.
+          <p className="about-lead">
+            Good ideas need sound decisions behind them.
           </p>
           <p>
-            Headquartered in Edappally, Kochi, Prime Axis Solutions works at the
-            intersection of corporate financial advisory and executive
-            entrepreneurship education.
+            Promising businesses need structured capital access, reliable market
+            intelligence and systems that work day after day. Prime Axis
+            Solutions was established to help founders bring those pieces
+            together.
           </p>
           <p>
-            We help established businesses plan their next move and equip
-            emerging founders with a practical foundation for theirs.
+            Our consultancy supports the practical work of project planning,
+            institutional funding preparation, business setup and operational
+            growth. Our Business Academy makes that knowledge accessible to
+            entrepreneurs building their own ventures.
           </p>
         </div>
       </section>
-      <section className="section container mission-grid">
-        <div>
-          <p className="small-label">OUR VISION</p>
+      <section className="founder-section">
+        <div className="container founder-grid">
+          <div className="founder-identity">
+            <span className="small-label">Founder & principal consultant</span>
+            <h2>
+              Eldhose
+              <br />
+              George.
+            </h2>
+            <p>Entrepreneur · Business strategist</p>
+            <div className="founder-enterprises">
+              <span>Prime Axis Solutions</span>
+              <span>OleoMec Engineering</span>
+              <span>Molel Food Products</span>
+            </div>
+          </div>
+          <div className="founder-copy">
+            <h2>
+              Advice informed
+              <br />
+              by operating experience.
+            </h2>
+            <p>
+              Eldhose George is a multi-venture entrepreneur whose advisory work
+              draws on hands-on business ownership.
+            </p>
+            <p>
+              Alongside leading Prime Axis Solutions, he owns and operates
+              OleoMec Engineering and Molel Food Products. That experience
+              connects financial planning with the realities of setup,
+              compliance, staffing and distribution.
+            </p>
+            <p>
+              Through the consultancy and Business Academy, he brings those
+              practical lessons to founders building their own enterprises.
+            </p>
+            <div className="founder-note">
+              An understanding of the numbers.
+              <br />
+              An understanding of the work behind them.
+            </div>
+          </div>
+        </div>
+      </section>
+      <section className="container mission-grid">
+        <article>
+          <span className="small-label">Our vision</span>
           <h2>
             A trusted partner
             <br />
@@ -75,9 +123,9 @@ export default function About() {
             To be the strategic partner MSMEs, industrialists and emerging
             entrepreneurs turn to for sustainable, disciplined scale.
           </p>
-        </div>
-        <div>
-          <p className="small-label">OUR MISSION</p>
+        </article>
+        <article>
+          <span className="small-label">Our mission</span>
           <h2>
             Clear advice.
             <br />
@@ -88,89 +136,40 @@ export default function About() {
             advisory, end-to-end setup execution and real-world entrepreneurship
             training.
           </p>
-        </div>
+        </article>
       </section>
-      <section className="founder-section">
-        <div className="container founder-grid">
-          <div className="founder-identity">
-            <p className="small-label">FOUNDER & PRINCIPAL CONSULTANT</p>
-            <div className="founder-monogram" aria-hidden="true">
-              EG<span>PRIME AXIS SOLUTIONS</span>
-            </div>
-            <h2>Eldhose George</h2>
-            <p>Entrepreneur. Strategist. Advisor.</p>
-            <div className="founder-profile-note">
-              A perspective shaped by hands-on business ownership.
-            </div>
-          </div>
-          <div>
-            <p className="eyebrow">LEADERSHIP WITH OPERATING EXPERIENCE</p>
-            <h2>
-              A view from the boardroom.
-              <br />
-              An understanding of the ground.
-            </h2>
-            <p>
-              Eldhose George is a multi-venture entrepreneur and business
-              strategist whose advisory work draws on hands-on industry
-              ownership.
-            </p>
-            <p>
-              Alongside Prime Axis Solutions, he owns and operates OleoMec
-              Engineering and Molel Food Products. That experience connects
-              financial planning with the realities of setup, compliance,
-              staffing and distribution.
-            </p>
-            <p>
-              Through the consultancy and Business Academy, he brings those
-              lessons to founders building their own enterprises.
-            </p>
-            <div className="founder-domains">
-              <span>Business advisory</span>
-              <span>Industrial engineering</span>
-              <span>Entrepreneurship education</span>
-            </div>
-          </div>
-        </div>
-      </section>
-      <section className="section container values-section">
-        <div className="values-intro">
-          <p className="small-label">WHAT GUIDES US</p>
+      <section className="container values-section">
+        <div>
+          <span className="small-label">How we work</span>
           <h2>
-            Our principles,
+            Principles that
             <br />
-            in practice.
+            show up in the work.
           </h2>
         </div>
         <div className="values-grid">
           {[
             [
-              HandshakeIcon,
               "Integrity in every number",
-              "Realistic projections. Transparent advice. A clear understanding of the decisions ahead.",
+              "Realistic projections, transparent advice and a clear understanding of the decisions ahead.",
             ],
             [
-              CompassIcon,
               "Execution over theory",
               "Practical roadmaps shaped by real market conditions and operating experience.",
             ],
             [
-              ChartLineUpIcon,
               "Structured growth",
               "Build a business that is organised, bankable and ready for its next chapter.",
             ],
-          ].map(([Icon, title, text]) => {
-            const ValueIcon = Icon as typeof HandshakeIcon;
-            return (
-              <article key={title as string}>
-                <ValueIcon size={28} weight="light" />
-                <div>
-                  <h3>{title as string}</h3>
-                  <p>{text as string}</p>
-                </div>
-              </article>
-            );
-          })}
+          ].map(([title, text]) => (
+            <article key={title}>
+              <CheckIcon size={21} />
+              <div>
+                <h3>{title}</h3>
+                <p>{text}</p>
+              </div>
+            </article>
+          ))}
         </div>
       </section>
       <ClosingCTA />

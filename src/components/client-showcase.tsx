@@ -4,21 +4,11 @@ import { Modal } from "./site-shell";
 
 export function ClientShowcase() {
   return (
-    <section className="client-showcase" aria-labelledby="client-heading">
+    <section className="client-showcase" aria-label="Client businesses">
       <div className="container">
         <div className="client-section-header">
-          <div>
-            <p className="eyebrow">BUSINESSES WE’VE WORKED WITH</p>
-            <h2 id="client-heading">
-              Good company.
-              <br />
-              <span className="accent-text">A shared way forward.</span>
-            </h2>
-          </div>
-          <p>
-            A selection of the businesses that have chosen Prime Axis Solutions
-            for their journey.
-          </p>
+          <h2>In good company.</h2>
+          <p>A selection of the businesses we’ve worked with.</p>
         </div>
         <div className="client-logo-grid">
           {clients.map((client) => (
@@ -52,10 +42,6 @@ export function ClientShowcase() {
               </div>
             </Modal>
           ))}
-        </div>
-        <div className="client-wall-footer">
-          <span className="client-wall-rule" />
-          <p>Different businesses. Individual ambitions. Our full attention.</p>
         </div>
       </div>
     </section>

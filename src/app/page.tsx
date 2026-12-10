@@ -1,249 +1,200 @@
 import Link from "next/link";
+import { LandingHero } from "@/components/landing-hero";
 import { ClientShowcase } from "@/components/client-showcase";
-import { EnterpriseStory } from "@/components/enterprise-story";
-import { BrandMark } from "@/components/brand-logo";
 import { ButtonLink, ClosingCTA } from "@/components/ui";
-import { services, offers, currency } from "@/lib/content";
+import { RegistrationButton } from "@/components/academy-interactions";
+import { services, currency, offers } from "@/lib/content";
 import {
   ChartLineUpIcon,
+  FileTextIcon,
+  BriefcaseIcon,
   GraduationCapIcon,
-  BuildingsIcon,
-  PlantIcon,
-  StorefrontIcon,
-  LightbulbIcon,
-  GlobeHemisphereWestIcon,
   CheckIcon,
 } from "@phosphor-icons/react/dist/ssr";
 
 export default function Home() {
   return (
     <>
-      <EnterpriseStory />
-      <section className="authority-strip" id="expertise">
-        <div className="container authority-grid">
-          <div>
-            <strong>
-              ₹2 Cr<span>+</span>
-            </strong>
-            <p>MSME & agricultural loan focus</p>
-          </div>
-          <div>
-            <strong>Bank-ready</strong>
-            <p>Project reports & feasibility studies</p>
-          </div>
-          <div>
-            <strong>30 live sessions</strong>
-            <p>Practical entrepreneurship education</p>
-          </div>
-          <div>
-            <strong>Edappally, Kochi</strong>
-            <p>A local partner. A wider perspective.</p>
-          </div>
-        </div>
-      </section>
-      <section className="section container pathways-section">
-        <div className="section-heading">
-          <p className="eyebrow">A PARTNER FOR YOUR NEXT MOVE</p>
+      <LandingHero />
+      <ClientShowcase />
+      <section className="home-expertise container" id="expertise">
+        <div className="expertise-heading">
+          <p className="section-label">Business advisory</p>
           <h2>
-            Two ways forward.
+            Good decisions start
             <br />
-            <span className="accent-text">One clear purpose.</span>
+            with the right advice.
           </h2>
           <p>
-            Expert support for your business. Practical knowledge for your
-            journey as a founder.
+            A practical partner for the financial, commercial and operational
+            decisions ahead of you.
           </p>
         </div>
-        <div className="pathways-grid">
-          <article className="pathway-advisory">
-            <div className="pathway-top">
-              <ChartLineUpIcon size={32} weight="light" />
-              <span>CONSULTING</span>
-            </div>
+        <div className="expertise-features">
+          <Link href="/consulting#loans" className="finance-feature">
+            <ChartLineUpIcon size={32} weight="light" />
             <h3>
-              Good decisions.
+              Capital for your
               <br />
-              Stronger businesses.
+              next chapter.
             </h3>
             <p>
-              Bring your capital, markets and operations into focus with advice
-              grounded in real business experience.
+              MSME and agricultural loan facilitation, built around a clear
+              financial plan.
             </p>
-            <div className="pathway-points">
-              <span>
-                <CheckIcon size={16} /> Project finance & DPRs
-              </span>
-              <span>
-                <CheckIcon size={16} /> Setup, systems & growth
-              </span>
+            <div className="finance-focus">
+              <strong>₹2 Cr+</strong>
+              <span>Project financing focus</span>
             </div>
-            <ButtonLink href="/consulting">Explore Consulting</ButtonLink>
-            <span className="pathway-watermark" aria-hidden="true">
-              <BrandMark />
-            </span>
-          </article>
-          <article className="pathway-academy">
-            <div className="pathway-top">
-              <GraduationCapIcon size={32} weight="light" />
-              <span>BUSINESS ACADEMY</span>
-            </div>
-            <h3>
-              Learn the business
-              <br />
-              of building a business.
-            </h3>
-            <p>
-              30 live sessions to connect your ambition with the financial,
-              operational and commercial skills you need.
-            </p>
-            <div className="academy-preview">
-              <strong>30</strong>
-              <span>
-                live sessions
-                <br />
-                six practical modules
-              </span>
-            </div>
-            <ButtonLink href="/academy" secondary>
-              Explore the Academy
-            </ButtonLink>
-          </article>
-        </div>
-      </section>
-      <section className="home-services">
-        <div className="container">
-          <div className="section-heading">
-            <h2>
-              The right expertise,
-              <br />
-              at the right turn.
-            </h2>
-            <p>
-              From your first project plan to your next phase of expansion, find
-              the support your business needs.
-            </p>
+            <span className="feature-link">Explore loan advisory</span>
+          </Link>
+          <div className="support-features">
+            <Link href="/consulting#dpr">
+              <FileTextIcon size={26} weight="light" />
+              <div>
+                <h3>A plan worth backing.</h3>
+                <p>
+                  Detailed Project Reports and market studies that put your
+                  opportunity into perspective.
+                </p>
+                <span className="feature-link">DPRs & feasibility studies</span>
+              </div>
+            </Link>
+            <Link href="/consulting#setup">
+              <BriefcaseIcon size={26} weight="light" />
+              <div>
+                <h3>From plan to practice.</h3>
+                <p>
+                  Setup roadmaps, accounting systems, compliance and the
+                  foundations of an organised business.
+                </p>
+                <span className="feature-link">Setup & operations</span>
+              </div>
+            </Link>
           </div>
-          <div className="home-service-grid">
-            {services.map((service, i) => (
-              <Link
-                href={`/consulting#${service.id}`}
-                className="home-service"
-                key={service.id}
-              >
-                <span className="service-index">0{i + 1}</span>
-                <div>
-                  <h3>{service.name}</h3>
-                  <p>{service.short}</p>
-                </div>
-                <span className="service-plus" aria-hidden="true">
-                  +
-                </span>
+        </div>
+        <div className="home-all-services">
+          <p>Support at every stage of your business.</p>
+          <div>
+            {services.map((service) => (
+              <Link key={service.id} href={`/consulting#${service.id}`}>
+                {service.name}
               </Link>
             ))}
           </div>
         </div>
       </section>
-      <section className="section container brand-story">
-        <div className="brand-story-art">
-          <div className="brand-art-axis axis-horizontal" />
-          <div className="brand-art-axis axis-vertical" />
-          <span className="compass-label compass-north">N</span>
-          <span className="compass-label compass-east">E</span>
-          <BrandMark />
-          <div className="brand-art-caption">
-            A clear direction changes everything.
-          </div>
-        </div>
-        <div className="brand-story-copy">
-          <p className="eyebrow">THE PRIME AXIS PERSPECTIVE</p>
-          <h2>
-            Ambition needs
-            <br />a sense of direction.
-          </h2>
-          <p>
-            We help you see the whole picture: the opportunity, the numbers, the
-            decisions and the practical steps ahead.
-          </p>
-          <div className="home-principles">
-            <div>
-              <span>01</span>
-              <h3>Experience behind the advice.</h3>
-              <p>
-                Hands-on knowledge of building and operating real enterprises.
-              </p>
-            </div>
-            <div>
-              <span>02</span>
-              <h3>Clarity before commitment.</h3>
-              <p>
-                Research, financial projections and practical roadmaps to guide
-                your decisions.
-              </p>
-            </div>
-            <div>
-              <span>03</span>
-              <h3>Support beyond the plan.</h3>
-              <p>A partner across setup, systems, market access and growth.</p>
-            </div>
-          </div>
-          <Link href="/about" className="underlined-link">
-            Meet Prime Axis Solutions
-          </Link>
-        </div>
-      </section>
-      <ClientShowcase />
-      <section className="sector-section">
-        <div className="container">
-          <div className="section-heading">
+      <section className="home-academy">
+        <div className="container academy-promotion">
+          <div className="academy-promotion-copy">
+            <p className="section-label">Prime Axis Business Academy</p>
             <h2>
-              Your industry.
+              Build your knowledge.
               <br />
-              Our full attention.
+              Then build your business.
             </h2>
             <p>
-              Focused advisory for businesses at different stages, across
-              different markets.
+              Practical business education for aspiring founders, owners and the
+              next generation of family business leaders.
             </p>
+            <ButtonLink href="/academy">Explore the Academy</ButtonLink>
           </div>
-          <div className="sector-list">
-            {[
-              [PlantIcon, "Food processing & agro-industries"],
-              [BuildingsIcon, "Manufacturing & engineering"],
-              [StorefrontIcon, "Commercial MSMEs"],
-              [GlobeHemisphereWestIcon, "Retail, FMCG & exports"],
-              [LightbulbIcon, "Startups & emerging ventures"],
-            ].map(([Icon, label]) => {
-              const SectorIcon = Icon as typeof PlantIcon;
-              return (
-                <Link href="/consulting" key={label as string}>
-                  <SectorIcon size={27} weight="light" />
-                  <span>{label as string}</span>
-                </Link>
-              );
-            })}
+          <div className="academy-programme">
+            <div className="programme-heading">
+              <GraduationCapIcon size={30} weight="light" />
+              <span>
+                Learn with people
+                <br />
+                who run businesses.
+              </span>
+            </div>
+            <div className="programme-duration">
+              <strong>{offers.sessions}</strong>
+              <span>
+                live interactive
+                <br />
+                sessions
+              </span>
+            </div>
+            <ul>
+              {[
+                "Business formation & compliance",
+                "Capital, costing & financial discipline",
+                "People, operations & market access",
+              ].map((item) => (
+                <li key={item}>
+                  <CheckIcon size={17} />
+                  {item}
+                </li>
+              ))}
+            </ul>
+            <div className="programme-investment">
+              <span>Complete programme</span>
+              <strong>{currency(offers.programme)}</strong>
+            </div>
           </div>
         </div>
       </section>
-      <section className="container home-webinar">
+      <section className="home-approach container">
         <div>
-          <span className="small-label">START WITH A CONVERSATION</span>
+          <p className="section-label">The way we work</p>
           <h2>
-            A fresh perspective
+            Clear thinking.
             <br />
-            on entrepreneurship.
+            Real progress.
           </h2>
           <p>
-            Get to know the Prime Axis approach in our introductory business
+            Every engagement starts with your business. We take time to
+            understand what you’re building and what needs to happen next.
+          </p>
+          <Link className="underlined-link" href="/about">
+            Meet Prime Axis
+          </Link>
+        </div>
+        <ol className="approach-steps">
+          {[
+            [
+              "Understand",
+              "Your business, your ambitions and the decisions in front of you.",
+            ],
+            [
+              "Plan",
+              "Research, financial structure and a roadmap you can work with.",
+            ],
+            [
+              "Execute",
+              "Coordination and practical support to put the plan into action.",
+            ],
+          ].map(([title, text], i) => (
+            <li key={title}>
+              <span>0{i + 1}</span>
+              <div>
+                <h3>{title}</h3>
+                <p>{text}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+      <section className="webinar-invitation container">
+        <div>
+          <p className="section-label">A first step into business</p>
+          <h2>
+            A fresh perspective.
+            <br />
+            For {currency(offers.webinar)}.
+          </h2>
+          <p>
+            Meet the Prime Axis approach in our introductory entrepreneurship
             webinar.
           </p>
         </div>
-        <div className="home-webinar-action">
-          <span className="home-webinar-price">
-            {currency(offers.webinar)}
-            <small>Introductory webinar</small>
-          </span>
-          <ButtonLink href="/academy">Discover the Webinar</ButtonLink>
-          <p>Date to be announced</p>
+        <div>
+          <RegistrationButton webinar />
+          <p>Live introduction. Date to be announced.</p>
+          <Link href="/academy" className="underlined-link">
+            See the programme
+          </Link>
         </div>
       </section>
       <ClosingCTA />

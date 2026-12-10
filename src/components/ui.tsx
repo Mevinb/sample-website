@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { BrandMark } from "./brand-logo";
 import type { ReactNode } from "react";
 
 export function ButtonLink({
@@ -46,21 +45,24 @@ export function PageIntro({
 
 export function ClosingCTA() {
   return (
-    <section className="closing container">
-      <div className="closing-mark" aria-hidden="true">
-        <BrandMark />
-      </div>
-      <div>
-        <p className="eyebrow">YOUR NEXT CHAPTER</p>
-        <h2>
-          Build with clarity.
-          <br />
-          Grow with confidence.
-        </h2>
-      </div>
-      <div className="closing-action">
-        <p>Let’s turn your business ambitions into a practical way forward.</p>
-        <ButtonLink href="/contact">Book a Consultation</ButtonLink>
+    <section className="closing">
+      <div className="container closing-inner">
+        <div>
+          <p className="section-label">Let’s talk about your business</p>
+          <h2>
+            Your next move.
+            <br />
+            Let’s make it a good one.
+          </h2>
+        </div>
+        <div className="closing-action">
+          <p>
+            Tell us what you’re planning.
+            <br />
+            We’ll help you work out the way forward.
+          </p>
+          <ButtonLink href="/contact">Book a Consultation</ButtonLink>
+        </div>
       </div>
     </section>
   );

@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import "@fontsource-variable/manrope";
+import "@fontsource-variable/dm-sans";
 import "./globals.css";
 import "./interior.css";
 import { Header, Footer } from "@/components/site-shell";
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     images: [{ url: "/brand/prime-axis-logo.png", width: 1600, height: 1600 }],
   },
 };
-export const viewport: Viewport = { themeColor: "#f3f8f9" };
+export const viewport: Viewport = { themeColor: "#ffffff" };
 
 export default function RootLayout({
   children,

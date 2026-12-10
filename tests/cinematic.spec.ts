@@ -1,224 +1,11 @@
-import { test, expect, type Page } from "@playwright/test";
-import AxeBuilder from "@axe-core/playwright";
+import { test, expect } from "@playwright/test";
 
-async function scrub(page: Page, fraction: number) {
-  await page.locator(".film-scroll-container").evaluate(
-    (node, value) =>
-      node.scrollTo({
-        top: (node.scrollHeight - node.clientHeight) * value,
-        behavior: "instant",
-      }),
-    fraction,
-  );
-  await expect
-    .poll(() =>
-      page
-        .locator(".film-progress>div")
-        .evaluate((node) => new DOMMatrix(getComputedStyle(node).transform).a),
-    )
-    .toBeCloseTo(fraction, 1);
-}
+const servicesLink = (page: import("@playwright/test").Page) =>
+  page.locator('.landing-hero a[href="/consulting"]').first();
+const consultationLink = (page: import("@playwright/test").Page) =>
+  page.locator('.landing-hero a[href="/contact"]').first();
 
-test("intro is scroll driven, reversible and stationary when scrolling stops", async ({
-  page,
-}) => {
-  await page.goto("/");
-  const film = page.getByRole("dialog", {
-    name: "Prime Axis introductory film",
-  });
-  await expect(film).toBeVisible();
-  await expect(film.locator(".film-loading")).toHaveCount(0);
-  await scrub(page, 0.55);
-  await scrub(page, 0.2);
-  await page.waitForTimeout(500);
-  const before = await film
-    .locator(".film-progress>div")
-    .evaluate((node) => getComputedStyle(node).transform);
-  await page.waitForTimeout(300);
-  expect(
-    await film
-      .locator(".film-progress>div")
-      .evaluate((node) => getComputedStyle(node).transform),
-  ).toBe(before);
-  await expect(page.locator("canvas")).toHaveCount(1);
-  await film
-    .getByRole("region", {
-      name: "Scroll to explore the introduction",
-      exact: true,
-    })
-    .focus();
-  await page.keyboard.press("PageDown");
-  await expect
-    .poll(() =>
-      film.locator(".film-scroll-container").evaluate((node) => node.scrollTop),
-    )
-    .toBeGreaterThan(600);
-  await page.keyboard.press("Escape");
-  await expect(film).not.toBeVisible();
-  await expect(page.locator(".hero-content h1")).toBeFocused();
-  expect(await page.evaluate(() => document.body.style.overflow)).not.toBe(
-    "hidden",
-  );
-});
-
-test("scrolling to the reveal allows entry, remembers dismissal and supports replay", async ({
-  page,
-}) => {
-  await page.goto("/");
-  const film = page.getByRole("dialog", {
-    name: "Prime Axis introductory film",
-  });
-  await expect(film.locator(".film-loading")).toHaveCount(0);
-  await scrub(page, 1);
-  await expect(
-    film.getByRole("button", { name: "Enter the website" }),
-  ).toBeVisible();
-  await film.getByRole("button", { name: "Enter the website" }).click();
-  await expect(film).not.toBeVisible();
-  expect(
-    await page.evaluate(() => sessionStorage.getItem("prime-axis:intro-seen")),
-  ).toBe("1");
-  await page.reload();
-  await expect(
-    page.getByRole("button", { name: /Explore the 3D intro/ }),
-  ).toBeVisible();
-  await expect(film).not.toBeVisible();
-  await page.getByRole("button", { name: /Explore the 3D intro/ }).click();
-  await expect(film).toBeVisible();
-  await film.getByRole("button", { name: "Skip intro" }).click();
-  await expect(
-    page.getByRole("button", { name: /Explore the 3D intro/ }),
-  ).toBeFocused();
-});
-
-test("reduced motion and missing WebGL bypass the intro", async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("/");
-  await expect(page.getByRole("dialog")).not.toBeVisible();
-  await expect(
-    page.getByRole("button", { name: /Explore the 3D intro/ }),
-  ).toHaveCount(0);
-  await expect(page.locator(".hero-content h1")).toBeVisible();
-  await page.emulateMedia({ reducedMotion: "no-preference" });
-  await page.addInitScript(() => {
-    HTMLCanvasElement.prototype.getContext = (() =>
-      null) as typeof HTMLCanvasElement.prototype.getContext;
-  });
-  await page.reload();
-  await expect(page.getByRole("dialog")).not.toBeVisible();
-  await page
-    .getByRole("link", { name: "Explore Consulting", exact: true })
-    .first()
-    .click();
-  await expect(page).toHaveURL(/consulting/);
-});
-
-test("portrait layout remains usable with unavailable storage", async ({
-  page,
-}) => {
-  await page.setViewportSize({ width: 360, height: 740 });
-  await page.addInitScript(() => {
-    Storage.prototype.getItem = () => {
-      throw new Error("Storage unavailable");
-    };
-    Storage.prototype.setItem = () => {
-      throw new Error("Storage unavailable");
-    };
-  });
-  await page.goto("/");
-  const film = page.getByRole("dialog", {
-    name: "Prime Axis introductory film",
-  });
-  await expect(film).toBeVisible();
-  await expect(film.locator(".film-loading")).toHaveCount(0);
-  expect(
-    await film.evaluate((node) => node.scrollWidth <= innerWidth + 1),
-  ).toBe(true);
-  await scrub(page, 0.95);
-  await expect(
-    film.getByRole("button", { name: "Enter the website" }),
-  ).toBeVisible();
-  await film.getByRole("button", { name: "Enter the website" }).click();
-  await expect(film).not.toBeVisible();
-  await expect(page.locator(".scene-poster")).toHaveClass(/is-hidden/);
-});
-
-test("context loss releases the page and the intro passes accessibility checks", async ({
-  page,
-}) => {
-  await page.goto("/");
-  const film = page.getByRole("dialog", {
-    name: "Prime Axis introductory film",
-  });
-  await expect(film.locator(".film-loading")).toHaveCount(0);
-  const audit = await new AxeBuilder({ page })
-    .include(".cinematic-overlay")
-    .withTags(["wcag2a", "wcag2aa"])
-    .analyze();
-  expect(
-    audit.violations
-      .filter((v) => ["serious", "critical"].includes(v.impact || ""))
-      .map((v) => ({ id: v.id, nodes: v.nodes.map((n) => n.target) })),
-  ).toEqual([]);
-  await film
-    .locator("canvas")
-    .evaluate((node) =>
-      (node as HTMLCanvasElement)
-        .getContext("webgl2")
-        ?.getExtension("WEBGL_lose_context")
-        ?.loseContext(),
-    );
-  await expect(film).not.toBeVisible();
-  expect(await page.evaluate(() => document.body.style.overflow)).not.toBe(
-    "hidden",
-  );
-});
-
-test.describe("touch input", () => {
-  test.use({
-    viewport: { width: 390, height: 844 },
-    isMobile: true,
-    hasTouch: true,
-  });
-  test("a finger swipe advances the cinematic and touch targets remain usable", async ({
-    page,
-  }) => {
-    await page.goto("/");
-    const film = page.getByRole("dialog", {
-      name: "Prime Axis introductory film",
-    });
-    await expect(film).toBeVisible();
-    await expect(film.locator(".film-loading")).toHaveCount(0);
-    const client = await page.context().newCDPSession(page);
-    await client.send("Input.dispatchTouchEvent", {
-      type: "touchStart",
-      touchPoints: [{ x: 190, y: 650 }],
-    });
-    for (let y = 610; y >= 210; y -= 40)
-      await client.send("Input.dispatchTouchEvent", {
-        type: "touchMove",
-        touchPoints: [{ x: 190, y }],
-      });
-    await client.send("Input.dispatchTouchEvent", {
-      type: "touchEnd",
-      touchPoints: [],
-    });
-    await expect
-      .poll(() =>
-        page
-          .locator(".film-scroll-container")
-          .evaluate((node) => node.scrollTop),
-      )
-      .toBeGreaterThan(100);
-    await film.getByRole("button", { name: "Skip intro" }).tap();
-    await page.getByRole("tab", { name: /Plan/ }).tap();
-    await expect(page.getByRole("tabpanel")).toContainText(
-      "Give your ambition a solid foundation.",
-    );
-  });
-});
-
-test("a first-time visitor sees the business explanation and actions without scrolling", async ({
+test("first-time visitors can understand the offer and choose a next step immediately", async ({
   page,
 }) => {
   for (const viewport of [
@@ -229,70 +16,46 @@ test("a first-time visitor sees the business explanation and actions without scr
   ]) {
     await page.setViewportSize(viewport);
     await page.goto("/");
-    const film = page.getByRole("dialog", {
-      name: "Prime Axis introductory film",
-    });
-    await expect(film).toBeVisible();
-    await expect(
-      film.getByRole("heading", { name: /Your business ambition/ }),
-    ).toBeVisible();
-    await expect(
-      film.getByText("BUSINESS CONSULTANCY · KOCHI", { exact: true }),
-    ).toBeVisible();
-    for (const label of ["Explore Services", "Book a Consultation"]) {
-      const action = film.getByRole("link", { name: label, exact: true });
+    const hero = page.locator(".landing-hero");
+    await expect(hero.locator("h1")).toBeVisible();
+    await expect(hero).toContainText(/finance|loans|consultancy|business/i);
+    await expect(page.locator("dialog[open]")).toHaveCount(0);
+    for (const action of [servicesLink(page), consultationLink(page)]) {
       await expect(action).toBeVisible();
       const box = await action.boundingBox();
-      expect(box!.y).toBeGreaterThan(0);
+      expect(box, "The action has a rendered touch target").not.toBeNull();
+      expect(box!.y).toBeGreaterThanOrEqual(0);
       expect(box!.y + box!.height).toBeLessThanOrEqual(viewport.height);
+      expect(box!.x).toBeGreaterThanOrEqual(0);
       expect(box!.x + box!.width).toBeLessThanOrEqual(viewport.width);
     }
-    await expect(film.locator(".film-loading")).toHaveCount(0);
-    await page.waitForTimeout(400);
-    await expect(
-      film.getByRole("heading", { name: /Your business ambition/ }),
-    ).toBeVisible();
+    expect(await page.evaluate(() => document.body.style.overflow)).not.toBe(
+      "hidden",
+    );
     expect(
-      await film
-        .locator(".film-scroll-container")
-        .evaluate((node) => node.scrollTop),
-    ).toBe(0);
-    await scrub(page, 0.45);
-    await expect(film.locator(".film-welcome")).toBeHidden();
-    await scrub(page, 0);
-    await expect(
-      film.getByRole("link", { name: "Explore Services", exact: true }),
-    ).toBeVisible();
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth + 1,
+      ),
+    ).toBe(true);
   }
 });
 
-test("opening-screen actions reach services and consultation without playing the intro", async ({
+test("hero service and consultation links work without a cinematic entrance gate", async ({
   page,
 }) => {
   await page.goto("/");
-  await page
-    .getByRole("dialog")
-    .getByRole("link", { name: "Explore Services", exact: true })
-    .click();
+  await servicesLink(page).click();
   await expect(page).toHaveURL(/\/consulting$/);
-  await expect(page.locator("h1")).toContainText("A clearer strategy.");
-  expect(await page.evaluate(() => document.body.style.overflow)).not.toBe(
-    "hidden",
-  );
+  await expect(page.locator("h1")).toBeVisible();
   await page.goto("/");
-  await page.getByRole("button", { name: /Explore the 3D intro/ }).click();
-  await page
-    .getByRole("dialog")
-    .getByRole("link", { name: "Book a Consultation", exact: true })
-    .click();
+  const consultation = consultationLink(page);
+  await consultation.focus();
+  await page.keyboard.press("Enter");
   await expect(page).toHaveURL(/\/contact$/);
   await expect(page.locator(".enquiry-form")).toBeVisible();
-  expect(await page.evaluate(() => document.body.style.overflow)).not.toBe(
-    "hidden",
-  );
 });
 
-test("landing objects animate while idle, keep actions steady, and can be paused", async ({
+test("integrated 3D moves while idle, keeps content steady, and pauses completely", async ({
   page,
 }) => {
   for (const viewport of [
@@ -301,37 +64,146 @@ test("landing objects animate while idle, keep actions steady, and can be paused
   ]) {
     await page.setViewportSize(viewport);
     await page.goto("/");
-    const film = page.getByRole("dialog", {
-      name: "Prime Axis introductory film",
-    });
-    await expect(film).toBeVisible();
-    await expect(film.locator(".film-loading")).toHaveCount(0);
+    const visual = page.locator(".hero-visual");
+    const canvas = visual.locator("canvas");
+    await expect(canvas).toBeVisible();
+    await visual.scrollIntoViewIfNeeded();
     await page.waitForTimeout(700);
-    const canvas = film.locator("canvas");
-    const action = film.getByRole("link", {
-      name: "Explore Services",
-      exact: true,
-    });
-    const rect = await action.boundingBox();
+    const headingBefore = await page.locator(".landing-hero h1").boundingBox();
     const first = await canvas.screenshot();
-    await page.waitForTimeout(900);
-    const second = await canvas.screenshot();
-    expect(first.equals(second)).toBe(false);
-    expect(await action.boundingBox()).toEqual(rect);
-    expect(
-      await film
-        .locator(".film-scroll-container")
-        .evaluate((node) => node.scrollTop),
-    ).toBe(0);
-    await film.getByRole("button", { name: "Pause ambient animation" }).click();
-    await page.waitForTimeout(350);
+    await page.waitForTimeout(800);
+    expect(first.equals(await canvas.screenshot())).toBe(false);
+    expect(await page.locator(".landing-hero h1").boundingBox()).toEqual(
+      headingBefore,
+    );
+    await page
+      .getByRole("button", { name: "Pause animation", exact: true })
+      .click();
+    await page.waitForTimeout(400);
     const paused = await canvas.screenshot();
     await page.waitForTimeout(500);
     expect(paused.equals(await canvas.screenshot())).toBe(true);
-    await film
-      .getByRole("button", { name: "Resume ambient animation" })
+    await page
+      .getByRole("button", { name: "Resume animation", exact: true })
       .click();
     await page.waitForTimeout(600);
     expect(paused.equals(await canvas.screenshot())).toBe(false);
   }
+});
+
+test("reduced motion presents the complete landing page with a loaded static visual", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  await expect(page.locator(".landing-hero h1")).toBeVisible();
+  await expect(page.locator(".hero-visual canvas")).toHaveCount(0);
+  await expect(page.locator(".hero-scene-poster")).toBeVisible();
+  await expect
+    .poll(() =>
+      page
+        .locator(".hero-scene-poster img")
+        .evaluate(
+          (node: HTMLImageElement) => node.complete && node.naturalWidth > 0,
+        ),
+    )
+    .toBe(true);
+  await servicesLink(page).click();
+  await expect(page).toHaveURL(/\/consulting$/);
+});
+
+test("missing WebGL and context loss preserve visible content and working navigation", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const canvas = page.locator(".hero-visual canvas");
+  await expect(canvas).toBeVisible();
+  await page
+    .getByRole("button", { name: "Pause animation", exact: true })
+    .waitFor();
+  await canvas.evaluate((node) =>
+    (node as HTMLCanvasElement)
+      .getContext("webgl2")
+      ?.getExtension("WEBGL_lose_context")
+      ?.loseContext(),
+  );
+  await expect(page.locator(".hero-visual canvas")).toHaveCount(0);
+  await expect(page.locator(".hero-scene-poster")).toBeVisible();
+  await expect(page.locator(".landing-hero h1")).toBeVisible();
+  await consultationLink(page).click();
+  await expect(page).toHaveURL(/\/contact$/);
+
+  await page.addInitScript(() => {
+    const original = HTMLCanvasElement.prototype.getContext;
+    HTMLCanvasElement.prototype.getContext = function (
+      this: HTMLCanvasElement,
+      ...args: Parameters<typeof original>
+    ) {
+      if (String(args[0]).includes("webgl")) return null;
+      return original.apply(this, args);
+    } as typeof original;
+  });
+  await page.goto("/");
+  await expect(page.locator(".hero-visual canvas")).toHaveCount(0);
+  await expect(page.locator(".landing-hero h1")).toBeVisible();
+  await servicesLink(page).click();
+  await expect(page).toHaveURL(/\/consulting$/);
+});
+
+test.describe("mobile touch input", () => {
+  test.use({
+    viewport: { width: 390, height: 844 },
+    isMobile: true,
+    hasTouch: true,
+  });
+  test("a natural swipe scrolls the page and the navigation stays usable", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    await expect(page.locator(".landing-hero h1")).toBeVisible();
+    const client = await page.context().newCDPSession(page);
+    await client.send("Input.dispatchTouchEvent", {
+      type: "touchStart",
+      touchPoints: [{ x: 190, y: 680 }],
+    });
+    for (let y = 630; y >= 230; y -= 40) {
+      await client.send("Input.dispatchTouchEvent", {
+        type: "touchMove",
+        touchPoints: [{ x: 190, y }],
+      });
+    }
+    await client.send("Input.dispatchTouchEvent", {
+      type: "touchEnd",
+      touchPoints: [],
+    });
+    await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(100);
+    await expect(page.locator("dialog[open]")).toHaveCount(0);
+    // A tap during native inertial scrolling stops momentum; wait for it to settle.
+    await page.evaluate(
+      () =>
+        new Promise<void>((resolve) => {
+          let previous = scrollY;
+          let stable = 0;
+          const timer = setInterval(() => {
+            if (scrollY === previous) stable++;
+            else {
+              previous = scrollY;
+              stable = 0;
+            }
+            if (stable === 3) {
+              clearInterval(timer);
+              resolve();
+            }
+          }, 100);
+        }),
+    );
+    await page
+      .getByRole("button", { name: "Open navigation", exact: true })
+      .tap();
+    await page
+      .getByRole("navigation", { name: "Main navigation" })
+      .getByRole("link", { name: "Consulting", exact: true })
+      .tap();
+    await expect(page).toHaveURL(/\/consulting$/);
+  });
 });

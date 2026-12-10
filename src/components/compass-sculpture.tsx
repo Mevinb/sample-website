@@ -28,10 +28,12 @@ export function CompassSculpture({
   state,
   cinematic = false,
   compact = false,
+  studio = false,
 }: {
   state: RefObject<MotionSource>;
   cinematic?: boolean;
   compact?: boolean;
+  studio?: boolean;
 }) {
   const rose = useRef<Group>(null);
   const ring = useRef<Group>(null);
@@ -103,7 +105,11 @@ export function CompassSculpture({
         arm.position.set(
           -Math.sin(angle) * separation,
           Math.cos(angle) * separation,
-          (index % 2) * separation * 0.3,
+          // Adjacent facets overlap near the hub. Distinct, shallow depth
+          // tiers keep their caps from sharing a plane without altering XY.
+          (index % 2 === 0 ? 0.035 : 0) +
+            index * 0.0015 +
+            (index % 2) * separation * 0.3,
         );
       });
     if (ring.current) ring.current.rotation.z = Math.sin(idle * 0.22) * 0.045;
@@ -141,29 +147,32 @@ export function CompassSculpture({
             </mesh>
           </group>
         ))}
-        {Array.from({ length: 48 }, (_, index) => {
-          const angle = (index / 48) * Math.PI * 2;
-          return (
-            <mesh
-              key={index}
-              position={[Math.sin(angle) * 2.42, Math.cos(angle) * 2.42, 0]}
-              rotation={[0, 0, -angle]}
-            >
-              <boxGeometry
-                args={[
-                  index % 4 === 0 ? 0.025 : 0.012,
-                  index % 4 === 0 ? 0.13 : 0.065,
-                  0.018,
-                ]}
-              />
-              <meshStandardMaterial
-                color={index % 4 === 0 ? brandPalette.sea : brandPalette.silver}
-                metalness={0.4}
-                roughness={0.4}
-              />
-            </mesh>
-          );
-        })}
+        {!studio &&
+          Array.from({ length: 48 }, (_, index) => {
+            const angle = (index / 48) * Math.PI * 2;
+            return (
+              <mesh
+                key={index}
+                position={[Math.sin(angle) * 2.42, Math.cos(angle) * 2.42, 0]}
+                rotation={[0, 0, -angle]}
+              >
+                <boxGeometry
+                  args={[
+                    index % 4 === 0 ? 0.025 : 0.012,
+                    index % 4 === 0 ? 0.13 : 0.065,
+                    0.018,
+                  ]}
+                />
+                <meshStandardMaterial
+                  color={
+                    index % 4 === 0 ? brandPalette.sea : brandPalette.silver
+                  }
+                  metalness={0.4}
+                  roughness={0.4}
+                />
+              </mesh>
+            );
+          })}
       </group>
       <group ref={rose}>
         {Array.from({ length: 8 }, (_, index) => {

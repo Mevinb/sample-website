@@ -1,12 +1,6 @@
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
-test.beforeEach(async ({ page }) => {
-  await page.addInitScript(() =>
-    sessionStorage.setItem("prime-axis:intro-seen", "1"),
-  );
-});
-
 const routes = ["/", "/consulting", "/academy", "/about", "/contact"];
 
 test("all routes render, remain noindex and have no broken local links", async ({
@@ -114,7 +108,7 @@ test("valid enquiry remains local and does not persist personal data", async ({
       local: localStorage.length,
       session: sessionStorage.length,
     })),
-  ).toEqual({ local: 0, session: 1 });
+  ).toEqual({ local: 0, session: 0 });
   await page.reload();
   await expect(page.locator('input[name="name"]')).toHaveValue("");
   await expect(page.locator('input[name="email"]')).toHaveValue("");
@@ -204,78 +198,6 @@ test("mobile navigation, escape and responsive layouts", async ({ page }) => {
   ).toBeHidden();
 });
 
-test("reduced motion shows a complete static fallback", async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("/");
-  await expect(page.locator(".scene-poster")).toBeVisible();
-  await expect(page.locator("canvas")).toHaveCount(0);
-  await expect(
-    page.getByRole("heading", {
-      name: "Every enterprise starts with a possibility.",
-    }),
-  ).toBeVisible();
-  expect(
-    await page
-      .locator(".scene-poster img")
-      .evaluate(
-        (image: HTMLImageElement) => image.complete && image.naturalWidth > 0,
-      ),
-  ).toBe(true);
-});
-
-test("3D renders, survives navigation, and falls back on context loss", async ({
-  page,
-}) => {
-  await page.goto("/");
-  await expect(page.locator("canvas")).toBeVisible();
-  await expect(page.locator(".scene-poster")).toHaveClass(/is-hidden/);
-  await page.locator("#chapter-3").scrollIntoViewIfNeeded();
-  await expect(page.locator(".scene-bottomline")).toContainText(
-    "SCALE & SYSTEMATISE",
-  );
-  await page.getByRole("button", { name: "Pause motion" }).click();
-  await expect(
-    page.getByRole("button", { name: "Resume motion" }),
-  ).toBeVisible();
-  await page.getByRole("button", { name: "Resume motion" }).click();
-  await page
-    .getByRole("navigation")
-    .getByRole("link", { name: "About", exact: true })
-    .click();
-  await page
-    .getByRole("navigation")
-    .getByRole("link", { name: "Home", exact: true })
-    .click();
-  await expect(page.locator("canvas")).toBeVisible();
-  await expect(page.locator(".scene-poster")).toHaveClass(/is-hidden/);
-  await page.locator("canvas").evaluate((canvas) => {
-    const gl = (canvas as HTMLCanvasElement).getContext("webgl2");
-    gl?.getExtension("WEBGL_lose_context")?.loseContext();
-  });
-  await expect(page.locator("canvas")).toHaveCount(0);
-  await expect(page.locator(".scene-poster")).not.toHaveClass(/is-hidden/);
-});
-
-test("unavailable WebGL still leaves the site usable", async ({ page }) => {
-  await page.addInitScript(() => {
-    const getContext = HTMLCanvasElement.prototype.getContext;
-    HTMLCanvasElement.prototype.getContext = function (
-      this: HTMLCanvasElement,
-      ...args: Parameters<typeof getContext>
-    ) {
-      if (String(args[0]).includes("webgl")) return null;
-      return getContext.apply(this, args);
-    } as typeof getContext;
-  });
-  await page.goto("/");
-  await expect(page.locator("canvas")).toHaveCount(0);
-  await page
-    .getByRole("link", { name: "Explore Consulting", exact: true })
-    .first()
-    .click();
-  await expect(page.locator("h1")).toContainText("A clearer strategy.");
-});
-
 test("accessibility audit finds no serious or critical violations", async ({
   page,
 }) => {
@@ -284,7 +206,7 @@ test("accessibility audit finds no serious or critical violations", async ({
     const results = await new AxeBuilder({ page })
       .withTags(["wcag2a", "wcag2aa", "wcag21aa"])
       .analyze();
-    expect(
+    expect.soft(
       results.violations
         .filter((item) => ["serious", "critical"].includes(item.impact || ""))
         .map((item) => ({
@@ -297,55 +219,6 @@ test("accessibility audit finds no serious or critical violations", async ({
       route,
     ).toEqual([]);
   }
-});
-
-test("mobile has a compact tap-driven journey and visible touch controls", async ({
-  page,
-}) => {
-  await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto("/");
-  await expect(page.locator(".scene-poster")).toHaveClass(/is-hidden/);
-  await expect(page.locator("#chapter-1")).toBeHidden();
-  expect(
-    await page
-      .locator(".scene-sticky")
-      .evaluate((node) => getComputedStyle(node).position),
-  ).toBe("relative");
-  await page.getByRole("tab", { name: /Plan/ }).click();
-  await expect(page.getByRole("tabpanel")).toContainText(
-    "Give your ambition a solid foundation.",
-  );
-  await page.keyboard.press("ArrowRight");
-  await expect(page.getByRole("tab", { name: /Capital/ })).toBeFocused();
-  await expect(page.getByRole("tabpanel")).toContainText(
-    "Connect a strong plan",
-  );
-  await page.getByRole("button", { name: "Rotate model right" }).click();
-  await expect(page.locator("canvas")).toBeVisible();
-  await expect(page.locator(".mobile-quick-action")).toBeVisible();
-});
-
-test("home sculpture has idle animation with an accessible pause control", async ({
-  page,
-}) => {
-  await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto("/");
-  await expect(page.locator(".scene-poster")).toHaveClass(/is-hidden/);
-  await page.waitForTimeout(800);
-  const canvas = page.locator("canvas");
-  const initial = await canvas.screenshot();
-  await page.waitForTimeout(900);
-  expect(initial.equals(await canvas.screenshot())).toBe(false);
-  await page.getByRole("button", { name: "Pause motion", exact: true }).click();
-  await expect(
-    page.getByRole("button", { name: "Resume motion", exact: true }),
-  ).toBeVisible();
-  await page
-    .getByRole("button", { name: "Resume motion", exact: true })
-    .click();
-  await expect(
-    page.getByRole("button", { name: "Pause motion", exact: true }),
-  ).toBeVisible();
 });
 
 test("real identity and supplied client logos appear in the redesigned site", async ({

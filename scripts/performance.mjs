@@ -13,7 +13,6 @@ try {
     const context = await browser.newContext({ viewport, reducedMotion });
     const page = await context.newPage();
     await page.addInitScript(() => {
-      sessionStorage.setItem("prime-axis:intro-seen", "1");
       window.__metrics = { lcp: 0, cls: 0, longTaskMs: 0 };
       new PerformanceObserver((list) => {
         for (const item of list.getEntries())
@@ -30,7 +29,7 @@ try {
     });
     await page.goto(process.env.PREVIEW_URL || "http://127.0.0.1:3000");
     if (reducedMotion !== "reduce")
-      await page.locator(".scene-poster.is-hidden").waitFor();
+      await page.locator(".hero-scene-poster.is-hidden").waitFor();
     await page.waitForTimeout(1500);
     const metrics = await page.evaluate(() => ({
       ...window.__metrics,

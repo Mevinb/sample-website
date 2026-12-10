@@ -1,27 +1,29 @@
-# Verification — real-logo redesign and client showcase
+# Verification — full frontend redesign
 
-Verified on 11 December 2026.
+11 December 2026.
 
-## Current redesign
+## Design
 
-All five routes now use the supplied Prime Axis compass identity and teal/silver palette. Header, footer, favicon, home story, service overview, consulting, Academy, About, Contact and registration dialogs have been updated. The fictional H mark and navy/gold photography have been removed from the current site.
+Rebuilt using the requested `frontend-design` and `design-taste-frontend` skills. The current design uses self-hosted DM Sans, a crisp white base, stronger teal contrast and a single integrated animated studio compass. It replaces the automatic introduction dialog and repeated long compass chapters with direct navigation and normal scrolling.
 
-Both Three.js scenes now contain a faceted compass rose, interrupted circular band and northeast arrow inspired by the actual artwork. Scroll assembly, idle animation, pause, rotation, reduced motion and WebGL fallbacks retain their existing behaviour. The static poster was regenerated from the new scene.
+The five-page content and layout were rebuilt. Home now introduces the firm, client businesses, financing/setup support, the Academy and the working process. Consulting opens with a six-service directory. Academy shows programme facts and fees early. About focuses on the founder's actual operating background. Contact places the enquiry form beside practical contact information.
 
-Eight client logo copies supplied by the user are published in an interactive Home client wall. Each opens an accessible larger preview with focus restoration. Brand colours/backgrounds are preserved and metadata stripped. There are no fabricated quotations, ratings, people or project results.
+The real company logo and all eight supplied client logos remain installed. The client viewer preserves each brand's original artwork. No review quotations, ratings or results were fabricated.
 
-## Checks and visual inspection
+## Checks
 
-- Production build and route-aware TypeScript checks passed.
-- Nine cinematic cases passed, covering first-screen CTA visibility at desktop and phone widths, scrolling/reversing, touch input, idle animation, complete pause, replay, disabled storage, reduced motion and context loss.
-- Thirteen site cases cover all routes, image/link loading, enquiry preselection and validation, local-only data handling, prices, accordions, carousel, mobile navigation, responsive widths, reduced motion, context loss and the new client-logo viewer.
-- The final axe audit checks all five routes for serious/critical WCAG A/AA issues. Label colours were darkened where the new teal/silver palette initially fell below required contrast.
-- Screenshot and recording scripts completed with no JavaScript page errors. Home, cinematic stages, all interior desktop/mobile layouts, supplied artwork and client wall were visually reviewed.
-- Horizontal overflow was checked at 360, 390, 768, 1366 and 1920 pixels. The original fast mobile opening fade and compact tap-driven home stages remain in place.
-- Physical phones, Safari and Firefox remain unverified; mobile testing uses Chromium emulation and simulated touch.
+- Production build and TypeScript checks passed. Thirteen functional browser cases passed; the final all-page accessibility case passed after darkening a client-section caption. All 14 scenarios are now passing.
+- Browser scenarios cover visible first-screen actions on desktop and small phones, direct navigation, idle motion with stationary copy, pause/resume, reduced motion, missing WebGL, context loss and native touch scrolling.
+- Existing enquiry validation, service preselection, local-only data handling, fee distinctions, keyboard accordions/carousel, mobile navigation and client-logo viewer remain covered.
+- The responsive checks span 360, 390, 768, 1366 and 1920px widths. Axe checks all five routes for serious/critical WCAG A/AA violations.
+- Page captures and browser-error collection were regenerated with zero JavaScript page errors. Desktop and mobile screenshots of Home, Consulting, Academy, About and Contact were visually reviewed. The static visual comes from the actual new Three.js scene.
 
-## Publication and data boundaries
+## Boundaries
 
-Original client uploads and the source PDF stay ignored. Only reviewed logo web copies are published. Outgoing source and images are checked for private paths, credentials and image metadata before Git publication.
+The website is a client-review demo. Enquiries and payments remain preview-only. No personal form data is transmitted or persisted, and the new landing page no longer uses a session dismissal flag.
 
-The review site remains noindex. Enquiry and payment controls remain demo-only; entered personal details are not transmitted or stored. One session flag remembers intro dismissal. Phone number, exact office map, founder portrait, event dates and approved legal content still await client details.
+Physical Android/iPhone hardware, Safari and Firefox remain untested. Mobile verification uses Chromium emulation with simulated touch input.
+
+Phone number, exact office map pin, founder photo, final webinar/batch dates, approved policies and live enquiry/payment services still await client details.
+
+Raw uploads, source brief, local screenshots, videos, dependency directories and build output remain excluded from Git. Only reviewed website assets are published; source and outgoing history are scanned before pushing.
